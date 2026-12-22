@@ -660,6 +660,46 @@
             min-height: 20px;
         }
 
+        .compare-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            margin: 10px 0 14px;
+            font-size: 13.5px;
+            line-height: 1.65;
+        }
+
+        .compare-row {
+            margin-bottom: 6px;
+        }
+
+        .compare-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .compare-badge-old {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #334155;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 6px;
+        }
+
+        .compare-badge-new {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 6px;
+        }
+
         .modal-actions {
             display: flex;
             gap: 10px;
@@ -730,48 +770,47 @@
 <body>
 
     <!-- =========================================================
-         หน้าต่างยืนยันตัวตนก่อนเข้าใช้งาน (Password Modal)
+         หน้าต่างแจ้งเตือนเมื่อพบเคสซ้ำ (HN หรือ ชื่อ-สกุล ตรงกันในวันเดียวกัน)
          ========================================================= -->
-    <div id="authOverlay" class="modal-overlay">
-        <div class="modal-card">
+    <div id="duplicateModal" class="modal-overlay hidden">
+        <div class="modal-card" style="max-width: 440px;">
             <div class="modal-title-row">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
                 </svg>
-                <h2>ยืนยันตัวตนเข้าสู่ระบบ</h2>
+                <h2>พบข้อมูลซ้ำในระบบ</h2>
             </div>
-            <p class="modal-desc">กรุณาใส่รหัสผ่านเพื่อเข้าใช้งานแบบสอบสวนโรค PM2.5</p>
-            <input type="password" id="passInput" placeholder="กรอกรหัสผ่าน..." autocomplete="off">
-            <div id="authError" class="modal-error"></div>
-            <div class="modal-actions">
-                <button type="button" class="btn btn-primary" onclick="verifyPassword()">เข้าสู่ระบบ</button>
-                <button type="button" class="btn btn-outline" onclick="window.location.href='https://praetinee.github.io/JanWorkspace/'">กลับ Workspace</button>
+            <p class="modal-desc" id="duplicateDesc" style="margin-bottom: 8px;"></p>
+            <div id="duplicateCompareBox" class="compare-box"></div>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
+                <button type="button" class="btn btn-primary" id="btnOverwriteDup" onclick="resolveDuplicate('overwrite')">บันทึกทับข้อมูลเดิม</button>
+                <button type="button" class="btn btn-secondary" onclick="resolveDuplicate('create')">บันทึกเพิ่มเป็นรายการใหม่</button>
+                <button type="button" class="btn btn-outline" onclick="closeDuplicateModal()">ยกเลิก</button>
             </div>
         </div>
     </div>
 
     <!-- =========================================================
-         หน้าต่างเลือกโหมดเมื่อพบเคสเก่า (แก้ไข / ดูอย่างเดียว)
+         หน้าต่างยืนยันเมื่อมีการเปลี่ยน ชื่อ-สกุล หรือ HN ขณะอยู่ในโหมดแก้ไข
          ========================================================= -->
-    <div id="caseModeModal" class="modal-overlay hidden">
-        <div class="modal-card">
+    <div id="identityChangeModal" class="modal-overlay hidden">
+        <div class="modal-card" style="max-width: 450px;">
             <div class="modal-title-row">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
                 </svg>
-                <h2>พบข้อมูลผู้ป่วยในระบบ</h2>
+                <h2>ยืนยันการเปลี่ยนแปลงข้อมูลผู้ป่วย</h2>
             </div>
-            <p class="modal-desc" id="caseModeSummary"></p>
-            <div class="modal-actions">
-                <button type="button" class="btn btn-primary" onclick="applySelectedCase(true)">แก้ไขข้อมูล</button>
-                <button type="button" class="btn btn-secondary" onclick="applySelectedCase(false)">ดูอย่างเดียว</button>
-            </div>
-            <div style="margin-top: 8px;">
-                <button type="button" class="btn btn-outline" style="width: 100%; padding: 8px;" onclick="closeCaseModeModal()">ยกเลิก</button>
+            <p class="modal-desc" id="identityChangeDesc" style="margin-bottom: 8px;"></p>
+            <div id="identityCompareBox" class="compare-box"></div>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
+                <button type="button" class="btn btn-primary" id="btnConfirmOverwriteIdentity" onclick="resolveIdentityChange('overwrite')">ยืนยันแก้ไขข้อมูลเดิม (ทับแถวเดิม)</button>
+                <button type="button" class="btn btn-secondary" onclick="resolveIdentityChange('create')">บันทึกเป็นเคสผู้ป่วยรายใหม่ (เพิ่มแถวใหม่)</button>
+                <button type="button" class="btn btn-outline" onclick="closeIdentityChangeModal()">ยกเลิก (กลับไปตรวจสอบ)</button>
             </div>
         </div>
     </div>
@@ -1440,6 +1479,10 @@
 
         let tempSearchResults = [];
         let pendingSelectedCase = null;
+        let pendingDuplicateInfo = null;
+        let pendingPayload = null;
+        let pendingIdentityPayload = null;
+        let loadedIdentity = { rowId: '', fullname: '', hn: '' };
         let isReadOnlyMode = false;
 
         /* =========================================================
@@ -1672,6 +1715,14 @@
         /* =========================================================
            Submit Data to Google Apps Script
            ========================================================= */
+        function normalizeNameCompare(val) {
+            return String(val || '').trim().replace(/\s+/g, ' ').toLowerCase();
+        }
+
+        function normalizeHnCompare(val) {
+            return String(val || '').trim().toLowerCase();
+        }
+
         async function handleFormSubmit(e) {
             e.preventDefault();
             if (isReadOnlyMode) {
@@ -1679,13 +1730,31 @@
                 return;
             }
 
+            const payload = collectFormData();
+
+            // ตรวจสอบว่าหากกำลังอยู่ในโหมดแก้ไข (ผูก rowId อยู่) แต่มีการเปลี่ยน "ชื่อ" หรือ "HN"
+            // ให้เด้งถามเพื่อแยกระหว่าง "ตั้งใจแก้คำผิด" กับ "ลืมล้างหน้าจอแล้วคีย์เคสใหม่"
+            if (payload.rowId && loadedIdentity.rowId === String(payload.rowId)) {
+                const nameChanged = normalizeNameCompare(payload.fullname) !== normalizeNameCompare(loadedIdentity.fullname);
+                const hnChanged = normalizeHnCompare(payload.hn) !== normalizeHnCompare(loadedIdentity.hn);
+
+                if (nameChanged || hnChanged) {
+                    pendingIdentityPayload = payload;
+                    openIdentityChangeModal(payload, nameChanged, hnChanged);
+                    return;
+                }
+            }
+
+            await submitPayload(payload);
+        }
+
+        async function submitPayload(payload) {
             const submitBtn = document.getElementById('submitBtn');
             const loadingBar = document.getElementById('loadingBar');
             submitBtn.disabled = true;
             loadingBar.style.display = 'block';
 
             try {
-                const payload = collectFormData();
                 const response = await fetch(WEB_APP_URL, {
                     method: 'POST',
                     body: JSON.stringify(payload)
@@ -1693,11 +1762,28 @@
 
                 const result = await response.json();
 
+                // กรณีตรวจพบข้อมูลซ้ำ (HN + วันที่สอบสวนเดิม)
+                if (result && result.result === 'duplicate') {
+                    pendingDuplicateInfo = result;
+                    pendingPayload = payload;
+                    openDuplicateModal(result);
+                    return;
+                }
+
                 if (result && result.result === 'success') {
-                    const modeText = result.mode === 'updated'
-                        ? `อัปเดตข้อมูลแถวที่ ${result.row} เรียบร้อยแล้ว`
-                        : `บันทึกเคสใหม่เรียบร้อยแล้ว (แถวที่ ${result.row || '-'})`;
+                    const savedRow = result.row || payload.rowId;
+                    const isUpdated = result.mode === 'updated';
+
+                    // ผูก rowId และจำชื่อ-HN ล่าสุดไว้ในหน้าฟอร์มทันที เพื่อรองรับการแก้ไขและกดบันทึกซ้ำหน้าเดิม
+                    if (savedRow) {
+                        enterEditModeState(savedRow, payload.fullname, payload.hn);
+                    }
+
+                    const modeText = isUpdated
+                        ? `อัปเดตข้อมูลแถวที่ ${savedRow} เรียบร้อยแล้ว`
+                        : `บันทึกเคสใหม่เรียบร้อยแล้ว (แถวที่ ${savedRow || '-'})`;
                     showToast(modeText, 'success');
+                    openPostSaveModal(isUpdated, savedRow, payload);
                 } else {
                     showToast('เกิดข้อผิดพลาดในการบันทึก: ' + (result.message || result.error || 'ไม่ทราบสาเหตุ'), 'error');
                 }
@@ -1708,6 +1794,165 @@
                 submitBtn.disabled = false;
                 loadingBar.style.display = 'none';
             }
+        }
+
+        /* =========================================================
+           โหมดแก้ไข & หน้าต่างหลังบันทึก / จัดการข้อมูลซ้ำ / เปลี่ยนชื่อ-HN
+           ========================================================= */
+        function enterEditModeState(rowId, fullname, hn) {
+            isReadOnlyMode = false;
+            document.getElementById('rowId').value = rowId;
+            loadedIdentity = {
+                rowId: String(rowId || ''),
+                fullname: String(fullname || '').trim(),
+                hn: String(hn || '').trim()
+            };
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.style.display = 'inline-flex';
+            submitBtn.textContent = `บันทึกการแก้ไขข้อมูล (ทับแถวที่ ${rowId})`;
+
+            const banner = document.getElementById('modeBanner');
+            const bannerText = document.getElementById('modeBannerText');
+            banner.className = 'mode-banner edit-mode';
+            bannerText.textContent = `กำลังผูกกับข้อมูลแถวที่ ${rowId} (${fullname || '-'}${hn ? ' | HN: ' + hn : ''}) — หากแก้ไขแล้วกดบันทึก จะอัปเดตทับแถวเดิมอัตโนมัติ`;
+        }
+
+        function openIdentityChangeModal(payload, nameChanged, hnChanged) {
+            const descEl = document.getElementById('identityChangeDesc');
+            const compareEl = document.getElementById('identityCompareBox');
+            const btnConfirm = document.getElementById('btnConfirmOverwriteIdentity');
+
+            let changeReason = '';
+            if (nameChanged && hnChanged) {
+                changeReason = 'ตรวจพบการเปลี่ยนแปลงทั้ง "ชื่อ-สกุล" และ "รหัส HN" จากข้อมูลเดิมที่กำลังแก้ไขอยู่';
+            } else if (nameChanged) {
+                changeReason = 'ตรวจพบการเปลี่ยน "ชื่อ-สกุล" (แต่ยังคงใช้รหัส HN เดิม)';
+            } else {
+                changeReason = 'ตรวจพบการเปลี่ยน "รหัส HN" (แต่ยังคงใช้ชื่อ-สกุลเดิม)';
+            }
+
+            descEl.textContent = `${changeReason} — กรุณายืนยันว่าต้องการแก้ข้อมูลคนเดิม หรือเพิ่มเป็นเคสใหม่`;
+            compareEl.innerHTML = `
+                <div class="compare-row">
+                    <span class="compare-badge-old">เดิม (แถวที่ ${escapeHtml(loadedIdentity.rowId)})</span>
+                    <strong>${escapeHtml(loadedIdentity.fullname || '-')}</strong> | HN: <strong>${escapeHtml(loadedIdentity.hn || 'ไม่ได้ระบุ')}</strong>
+                </div>
+                <div class="compare-row">
+                    <span class="compare-badge-new">ที่แก้ไขใหม่</span>
+                    <strong>${escapeHtml(payload.fullname || '-')}</strong> | HN: <strong>${escapeHtml(payload.hn || 'ไม่ได้ระบุ')}</strong>
+                </div>
+            `;
+            btnConfirm.textContent = `ยืนยันแก้ไขข้อมูลผู้ป่วยคนเดิม (ทับแถวที่ ${loadedIdentity.rowId})`;
+            document.getElementById('identityChangeModal').classList.remove('hidden');
+        }
+
+        function closeIdentityChangeModal() {
+            document.getElementById('identityChangeModal').classList.add('hidden');
+            pendingIdentityPayload = null;
+        }
+
+        async function resolveIdentityChange(action) {
+            if (!pendingIdentityPayload) {
+                closeIdentityChangeModal();
+                return;
+            }
+
+            const payloadToSend = { ...pendingIdentityPayload };
+            closeIdentityChangeModal();
+
+            if (action === 'overwrite') {
+                // ยืนยันแก้ไขทับแถวเดิม (คง rowId เดิมไว้ และยังให้เซิร์ฟเวอร์เช็กเผื่อไปชนแถวอื่น)
+                await submitPayload(payloadToSend);
+            } else if (action === 'create') {
+                // ลืมล้างหน้าจอ -> ต้องการบันทึกเป็นเคสใหม่ (ถอด rowId ออก)
+                payloadToSend.rowId = '';
+                await submitPayload(payloadToSend);
+            }
+        }
+
+        function openPostSaveModal(isUpdated, savedRow, payload) {
+            const titleEl = document.getElementById('postSaveTitle');
+            const descEl = document.getElementById('postSaveDesc');
+            const hnText = payload.hn ? ` (HN: ${payload.hn})` : '';
+
+            titleEl.textContent = isUpdated ? 'อัปเดตข้อมูลสำเร็จ' : 'บันทึกข้อมูลเคสใหม่สำเร็จ';
+            descEl.textContent =
+                `ผู้ป่วย: ${payload.fullname || '-'}${hnText} บันทึกลงแถวที่ ${savedRow || '-'} เรียบร้อยแล้ว — ` +
+                `หากเลือก "อยู่หน้าเดิมเพื่อตรวจสอบ / แก้ไขต่อ" แล้วกดบันทึกอีกครั้ง ระบบจะอัปเดตทับแถวที่ ${savedRow || '-'} ให้โดยไม่สร้างแถวซ้ำ`;
+
+            document.getElementById('postSaveModal').classList.remove('hidden');
+        }
+
+        function closePostSaveModal() {
+            document.getElementById('postSaveModal').classList.add('hidden');
+        }
+
+        function startNewCaseFromModal() {
+            closePostSaveModal();
+            resetForm();
+        }
+
+        function printFromPostSaveModal() {
+            closePostSaveModal();
+            window.print();
+        }
+
+        function openDuplicateModal(dupInfo) {
+            const descEl = document.getElementById('duplicateDesc');
+            const compareEl = document.getElementById('duplicateCompareBox');
+            const btnOverwrite = document.getElementById('btnOverwriteDup');
+
+            let reasonText = 'พบข้อมูลซ้ำในวันที่สอบสวนเดียวกัน';
+            if (dupInfo.matchReason === 'both') {
+                reasonText = `พบทั้ง "ชื่อ-สกุล" และ "รหัส HN" ตรงกันในวันที่ ${dupInfo.existingDate || '-'}`;
+            } else if (dupInfo.matchReason === 'hn') {
+                reasonText = `พบ "รหัส HN เดียวกัน" ในวันที่ ${dupInfo.existingDate || '-'} (แต่ชื่อ-สกุลต่างจากเดิม)`;
+            } else if (dupInfo.matchReason === 'fullname') {
+                reasonText = `พบ "ชื่อ-สกุลเดียวกัน" ในวันที่ ${dupInfo.existingDate || '-'} (แต่รหัส HN ต่างจากเดิมหรือเดิมไม่ได้ระบุ)`;
+            }
+
+            descEl.textContent = `${reasonText} คุณต้องการดำเนินการอย่างไร?`;
+            compareEl.innerHTML = `
+                <div class="compare-row">
+                    <span class="compare-badge-old">ข้อมูลเดิม (แถวที่ ${escapeHtml(dupInfo.existingRow)})</span>
+                    <strong>${escapeHtml(dupInfo.existingName || '-')}</strong> | HN: <strong>${escapeHtml(dupInfo.existingHn || 'ไม่ได้ระบุ')}</strong>
+                </div>
+                <div class="compare-row">
+                    <span class="compare-badge-new">ที่กำลังบันทึก</span>
+                    <strong>${escapeHtml(pendingPayload ? pendingPayload.fullname : '-')}</strong> | HN: <strong>${escapeHtml(pendingPayload && pendingPayload.hn ? pendingPayload.hn : 'ไม่ได้ระบุ')}</strong>
+                </div>
+            `;
+            btnOverwrite.textContent = `บันทึกทับข้อมูลเดิม (แถวที่ ${dupInfo.existingRow})`;
+
+            document.getElementById('duplicateModal').classList.remove('hidden');
+        }
+
+        function closeDuplicateModal() {
+            document.getElementById('duplicateModal').classList.add('hidden');
+            pendingDuplicateInfo = null;
+            pendingPayload = null;
+        }
+
+        async function resolveDuplicate(action) {
+            if (!pendingPayload || !pendingDuplicateInfo) {
+                closeDuplicateModal();
+                return;
+            }
+
+            const payloadToSend = { ...pendingPayload };
+            const existingRow = pendingDuplicateInfo.existingRow;
+            closeDuplicateModal();
+
+            if (action === 'overwrite') {
+                payloadToSend.rowId = String(existingRow);
+                payloadToSend.forceSave = true;
+            } else if (action === 'create') {
+                payloadToSend.rowId = '';
+                payloadToSend.forceSave = true;
+            }
+
+            await submitPayload(payloadToSend);
         }
 
         /* =========================================================
@@ -1821,17 +2066,14 @@
 
             if (allowEdit) {
                 isReadOnlyMode = false;
-                document.getElementById('rowId').value = item.rowId || '';
                 allInputs.forEach(el => { el.disabled = false; });
                 updateConditionalUI();
-                submitBtn.style.display = 'inline-flex';
-                submitBtn.textContent = 'บันทึกการแก้ไขข้อมูล (ทับแถวเดิม)';
-                banner.className = 'mode-banner edit-mode';
-                bannerText.textContent = `กำลังอยู่ในโหมดแก้ไขข้อมูล: ${item.fullname || '-'} (แถวที่ ${item.rowId})`;
+                enterEditModeState(item.rowId || '', item.fullname, item.hn);
                 showToast('เข้าสู่โหมดแก้ไขข้อมูลแล้ว', 'info');
             } else {
                 isReadOnlyMode = true;
                 document.getElementById('rowId').value = '';
+                loadedIdentity = { rowId: '', fullname: '', hn: '' };
                 allInputs.forEach(el => { el.disabled = true; });
                 submitBtn.style.display = 'none';
                 banner.className = 'mode-banner view-mode';
@@ -1842,6 +2084,13 @@
 
         function resetForm() {
             isReadOnlyMode = false;
+            pendingDuplicateInfo = null;
+            pendingPayload = null;
+            pendingIdentityPayload = null;
+            loadedIdentity = { rowId: '', fullname: '', hn: '' };
+            closePostSaveModal();
+            closeDuplicateModal();
+            closeIdentityChangeModal();
             document.getElementById('pm25Form').reset();
             document.getElementById('rowId').value = '';
             document.getElementById('searchResultList').innerHTML = '';
