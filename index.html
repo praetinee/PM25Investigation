@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>แบบสอบสวนโรคกรณีฝุ่นละอองขนาดไม่เกิน 2.5 ไมครอน (PM2.5)</title>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
         /* =========================================================
            Design Tokens & Base Styling (Chakra Petch)
@@ -26,6 +28,8 @@
             --danger: #dc2626;
             --danger-light: #fef2f2;
             --warning: #b45309;
+            --warning-btn: #d97706;
+            --warning-btn-hover: #b45309;
             --warning-light: #fffbeb;
             --success: #15803d;
             --success-light: #f0fdf4;
@@ -39,11 +43,23 @@
 
         * {
             box-sizing: border-box;
-            font-family: 'Chakra Petch', sans-serif;
+            font-family: 'Chakra Petch', sans-serif !important;
+        }
+
+        html,
+        body,
+        button,
+        input,
+        select,
+        textarea,
+        table,
+        th,
+        td,
+        legend {
+            font-family: 'Chakra Petch', sans-serif !important;
         }
 
         body {
-            font-family: 'Chakra Petch', sans-serif;
             background-color: var(--bg-body);
             color: var(--text-main);
             margin: 0;
@@ -72,7 +88,6 @@
             border-radius: var(--radius-sm);
             text-decoration: none;
             color: var(--text-main);
-            font-family: 'Chakra Petch', sans-serif;
             font-size: 14px;
             font-weight: 500;
             display: inline-flex;
@@ -133,6 +148,19 @@
             border-radius: var(--radius-md);
             flex-wrap: wrap;
             justify-content: center;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .date-header-box.readonly-box {
+            background: #e2e8f0;
+            border-color: #94a3b8;
+        }
+
+        .date-header-box.readonly-box input:disabled {
+            background-color: #e2e8f0;
+            color: #334155;
+            -webkit-text-fill-color: #334155;
+            border-color: #94a3b8;
         }
 
         .date-header-box label {
@@ -147,7 +175,6 @@
             padding: 6px 10px;
             border: 1px solid var(--border-color);
             border-radius: var(--radius-sm);
-            font-family: 'Chakra Petch', sans-serif;
             font-size: 14px;
         }
 
@@ -167,6 +194,13 @@
             flex-wrap: wrap;
         }
 
+        .mode-banner-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
         .mode-banner.edit-mode {
             display: flex;
             background: var(--warning-light);
@@ -176,9 +210,9 @@
 
         .mode-banner.view-mode {
             display: flex;
-            background: var(--primary-light);
-            border: 1px solid var(--primary-border);
-            color: var(--primary-dark);
+            background: #e2e8f0;
+            border: 1px solid #94a3b8;
+            color: #1e293b;
         }
 
         .search-section {
@@ -209,7 +243,6 @@
             padding: 9px 13px;
             border: 1px solid var(--border-color);
             border-radius: var(--radius-sm);
-            font-family: 'Chakra Petch', sans-serif;
             font-size: 14px;
             background: #fff;
         }
@@ -226,16 +259,17 @@
             background: #fff;
             border: 1px solid var(--primary-border);
             color: var(--primary-dark);
-            padding: 6px 12px;
+            padding: 6px 13px;
             border-radius: 999px;
             margin: 6px 8px 0 0;
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.15s ease;
         }
 
-        .search-result-chip:hover {
+        .search-result-chip:hover,
+        .search-result-chip.active {
             background: var(--primary);
             color: #fff;
             border-color: var(--primary);
@@ -250,6 +284,7 @@
             padding: 22px;
             margin: 0 0 28px;
             background: var(--bg-subtle);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
         fieldset.env-section {
@@ -265,6 +300,7 @@
             padding: 7px 18px;
             border-radius: var(--radius-sm);
             box-shadow: var(--shadow-sm);
+            transition: background-color 0.2s ease;
         }
 
         fieldset.env-section legend {
@@ -298,6 +334,77 @@
         }
 
         /* =========================================================
+           Read-Only Mode (โทนสีเทา อ่านอย่างเดียวจนกว่าจะกดปุ่มแก้ไข)
+           ========================================================= */
+        form.readonly-mode fieldset,
+        form.readonly-mode fieldset.env-section {
+            background: #e2e8f0;
+            border-color: #cbd5e1;
+        }
+
+        form.readonly-mode legend,
+        form.readonly-mode fieldset.env-section legend {
+            background: #64748b;
+        }
+
+        form.readonly-mode .question-block {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        form.readonly-mode .section-note {
+            background: #e2e8f0;
+            border-left-color: #64748b;
+            color: #334155;
+        }
+
+        form.readonly-mode .sub-panel {
+            background: #e2e8f0;
+            border-color: #94a3b8;
+        }
+
+        form.readonly-mode input[type="text"]:disabled,
+        form.readonly-mode input[type="number"]:disabled,
+        form.readonly-mode input[type="date"]:disabled,
+        form.readonly-mode select:disabled,
+        form.readonly-mode textarea:disabled {
+            background-color: #e2e8f0;
+            color: #334155;
+            -webkit-text-fill-color: #334155;
+            border-color: #cbd5e1;
+            opacity: 1;
+            cursor: not-allowed;
+        }
+
+        form.readonly-mode .option-item,
+        form.readonly-mode td.radio-cell {
+            color: #334155;
+            cursor: not-allowed;
+        }
+
+        form.readonly-mode input[type="radio"]:disabled,
+        form.readonly-mode input[type="checkbox"]:disabled {
+            accent-color: #475569;
+            cursor: not-allowed;
+        }
+
+        form.readonly-mode .table-wrap,
+        form.readonly-mode table {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        form.readonly-mode th {
+            background: #cbd5e1;
+            color: #334155;
+        }
+
+        form.readonly-mode td {
+            color: #334155;
+            border-color: #cbd5e1;
+        }
+
+        /* =========================================================
            Questions, Grid & Inputs
            ========================================================= */
         .question-block {
@@ -306,6 +413,7 @@
             border-radius: var(--radius-sm);
             padding: 16px 18px;
             margin-bottom: 14px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
         .question-block:last-child {
@@ -378,7 +486,6 @@
             padding: 9px 12px;
             border: 1px solid var(--border-color);
             border-radius: var(--radius-sm);
-            font-family: 'Chakra Petch', sans-serif;
             font-size: 14.5px;
             color: var(--text-main);
             background: #fff;
@@ -546,7 +653,6 @@
             font-weight: 600;
             border-radius: var(--radius-sm);
             cursor: pointer;
-            font-family: 'Chakra Petch', sans-serif;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -562,6 +668,16 @@
 
         .btn-primary:hover {
             background: var(--primary-dark);
+        }
+
+        .btn-warning {
+            background: var(--warning-btn);
+            color: #fff;
+            box-shadow: 0 3px 10px rgba(217, 119, 6, 0.25);
+        }
+
+        .btn-warning:hover {
+            background: var(--warning-btn-hover);
         }
 
         .btn-secondary {
@@ -584,7 +700,7 @@
         }
 
         .btn-sm {
-            padding: 6px 12px;
+            padding: 6px 13px;
             font-size: 13.5px;
         }
 
@@ -606,7 +722,7 @@
         }
 
         /* =========================================================
-           Modals (Auth & Case Mode Selection) & Toast
+           Modals & Toast
            ========================================================= */
         .modal-overlay {
             position: fixed;
@@ -761,13 +877,56 @@
                 display: none !important;
             }
             .container { box-shadow: none; border-top: none; padding: 0; max-width: 100%; }
-            fieldset { break-inside: avoid; background: #fff !important; border: 1px solid #94a3b8; }
-            legend { background: #fff !important; color: #000 !important; border: 1px solid #000; box-shadow: none; }
-            .question-block { break-inside: avoid; border-color: #cbd5e1; }
+            fieldset, form.readonly-mode fieldset { break-inside: avoid; background: #fff !important; border: 1px solid #94a3b8; }
+            legend, form.readonly-mode legend { background: #fff !important; color: #000 !important; border: 1px solid #000; box-shadow: none; }
+            .question-block, form.readonly-mode .question-block { break-inside: avoid; background: #fff !important; border-color: #cbd5e1; }
         }
     </style>
 </head>
 <body>
+
+    <!-- =========================================================
+         หน้าต่างรหัสผ่านบังคับก่อนเข้าใช้งาน (Authentication Modal)
+         ========================================================= -->
+    <div id="authOverlay" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-title-row">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <h2>ยืนยันตัวตนเข้าสู่ระบบ</h2>
+            </div>
+            <p class="modal-desc">กรุณาใส่รหัสผ่านเพื่อเข้าสู่ระบบแบบสอบสวนโรค PM2.5</p>
+            <input type="password" id="passInput" placeholder="รหัสผ่าน..." autocomplete="current-password">
+            <div id="authError" class="modal-error"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-primary" onclick="verifyPassword()">เข้าสู่ระบบ</button>
+                <button type="button" class="btn btn-outline" onclick="window.location.href='https://praetinee.github.io/JanWorkspace/'">กลับ Workspace</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         หน้าต่างสรุปหลังบันทึกสำเร็จ (Post-Save Modal)
+         ========================================================= -->
+    <div id="postSaveModal" class="modal-overlay hidden">
+        <div class="modal-card" style="max-width: 430px;">
+            <div class="modal-title-row">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <h2 id="postSaveTitle">บันทึกข้อมูลสำเร็จ</h2>
+            </div>
+            <p class="modal-desc" id="postSaveDesc"></p>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
+                <button type="button" class="btn btn-primary" onclick="startNewCaseFromModal()">เริ่มบันทึกผู้ป่วยรายถัดไป (ล้างหน้าจอ)</button>
+                <button type="button" class="btn btn-secondary" onclick="closePostSaveModal()">อยู่หน้าเดิมเพื่อตรวจสอบ / แก้ไขต่อ</button>
+                <button type="button" class="btn btn-outline" onclick="printFromPostSaveModal()">พิมพ์แบบฟอร์มนี้</button>
+            </div>
+        </div>
+    </div>
 
     <!-- =========================================================
          หน้าต่างแจ้งเตือนเมื่อพบเคสซ้ำ (HN หรือ ชื่อ-สกุล ตรงกันในวันเดียวกัน)
@@ -844,16 +1003,21 @@
         <div class="doc-header">
             <h1>แบบสอบสวนโรคกรณีฝุ่นละอองขนาดไม่เกิน 2.5 ไมครอน (PM2.5)</h1>
             <div class="doc-subtitle">ระบบบันทึกข้อมูลคลินิกมลพิษ เชื่อมต่อ Google Sheets อัตโนมัติ</div>
-            <div class="date-header-box">
+            <div id="dateHeaderBox" class="date-header-box">
                 <label for="investigation_date">วันที่:</label>
                 <input type="date" id="investigation_date" name="investigation_date" form="pm25Form" required>
             </div>
         </div>
 
-        <!-- แถบแสดงสถานะโหมด (แก้ไข / อ่านอย่างเดียว) -->
+        <!-- แถบแสดงสถานะโหมด (อ่านอย่างเดียว / แก้ไข) -->
         <div id="modeBanner" class="mode-banner">
             <span id="modeBannerText"></span>
-            <button type="button" class="btn btn-outline btn-sm" onclick="resetForm()">กลับสู่โหมดบันทึกเคสใหม่</button>
+            <div class="mode-banner-actions">
+                <button type="button" id="bannerEditBtn" class="btn btn-warning btn-sm" style="display: none;" onclick="enableEditFromReadOnly()">
+                    แก้ไขข้อมูลนี้
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetForm()">กลับสู่โหมดบันทึกเคสใหม่</button>
+            </div>
         </div>
 
         <!-- แถบค้นหาเคสเก่า -->
@@ -1287,7 +1451,7 @@
                 <div class="question-block">
                     <div class="question-header-row">
                         <span class="question-title">1. ที่ตั้งของที่พักอาศัย / พื้นที่สำรวจ</span>
-                        <button type="button" class="btn btn-outline btn-sm no-print" onclick="copyCurrentAddressToEnv()">
+                        <button type="button" id="copyAddrBtn" class="btn btn-outline btn-sm no-print" onclick="copyCurrentAddressToEnv()">
                             คัดลอกจากที่อยู่ปัจจุบัน (ส่วนที่ 1 ข้อ 5)
                         </button>
                     </div>
@@ -1450,8 +1614,11 @@
                 </div>
             </fieldset>
 
-            <!-- ปุ่มส่งและล้างแบบฟอร์ม -->
+            <!-- ปุ่มดำเนินการด้านล่างฟอร์ม -->
             <div class="btn-container">
+                <button type="button" id="editCaseBtn" class="btn btn-warning" style="display: none;" onclick="enableEditFromReadOnly()">
+                    แก้ไขข้อมูลนี้
+                </button>
                 <button type="submit" id="submitBtn" class="btn btn-primary">บันทึกข้อมูลเข้าระบบ</button>
                 <button type="button" class="btn btn-secondary" onclick="resetForm()">ล้างข้อมูลเพื่อบันทึกเคสใหม่</button>
             </div>
@@ -1478,7 +1645,7 @@
         ];
 
         let tempSearchResults = [];
-        let pendingSelectedCase = null;
+        let currentLoadedCase = null;
         let pendingDuplicateInfo = null;
         let pendingPayload = null;
         let pendingIdentityPayload = null;
@@ -1490,6 +1657,8 @@
            ========================================================= */
         function showToast(message, type = 'info') {
             const container = document.getElementById('toastContainer');
+            if (!container) return;
+
             const toast = document.createElement('div');
             toast.className = `toast ${type}`;
             toast.textContent = message;
@@ -1574,7 +1743,9 @@
             if (allFourNone) {
                 skipNotice.classList.add('visible');
                 treatmentWrapper.classList.add('disabled-section');
-                clearContainerInputs(treatmentWrapper);
+                if (!isReadOnlyMode) {
+                    clearContainerInputs(treatmentWrapper);
+                }
             } else {
                 skipNotice.classList.remove('visible');
                 treatmentWrapper.classList.remove('disabled-section');
@@ -1674,7 +1845,6 @@
             data.investigation_date = document.getElementById('investigation_date').value || '';
             data.rowId = document.getElementById('rowId').value || '';
 
-            // เก็บ input ทุกตัวในฟอร์ม
             const elements = form.querySelectorAll('input, select, textarea');
             elements.forEach(el => {
                 if (!el.name || el.name === 'rowId') return;
@@ -1702,7 +1872,6 @@
                 }
             });
 
-            // แปลงอาเรย์ของ Checkbox หลายตัวเลือกเป็นข้อความคั่นด้วย ", "
             MULTI_CHECKBOX_GROUPS.forEach(groupName => {
                 if (Array.isArray(data[groupName])) {
                     data[groupName] = data[groupName].join(', ');
@@ -1726,14 +1895,13 @@
         async function handleFormSubmit(e) {
             e.preventDefault();
             if (isReadOnlyMode) {
-                showToast('ขณะนี้อยู่ในโหมดดูอย่างเดียว ไม่สามารถบันทึกได้', 'warning');
+                showToast('ขณะนี้อยู่ในโหมดอ่านอย่างเดียว กรุณากดปุ่ม "แก้ไขข้อมูลนี้" ก่อน', 'warning');
                 return;
             }
 
             const payload = collectFormData();
 
-            // ตรวจสอบว่าหากกำลังอยู่ในโหมดแก้ไข (ผูก rowId อยู่) แต่มีการเปลี่ยน "ชื่อ" หรือ "HN"
-            // ให้เด้งถามเพื่อแยกระหว่าง "ตั้งใจแก้คำผิด" กับ "ลืมล้างหน้าจอแล้วคีย์เคสใหม่"
+            // หากกำลังผูกแถวเดิมอยู่ แต่มีการเปลี่ยน "ชื่อ" หรือ "HN" ให้เด้งหน้าต่างยืนยัน
             if (payload.rowId && loadedIdentity.rowId === String(payload.rowId)) {
                 const nameChanged = normalizeNameCompare(payload.fullname) !== normalizeNameCompare(loadedIdentity.fullname);
                 const hnChanged = normalizeHnCompare(payload.hn) !== normalizeHnCompare(loadedIdentity.hn);
@@ -1762,7 +1930,7 @@
 
                 const result = await response.json();
 
-                // กรณีตรวจพบข้อมูลซ้ำ (HN + วันที่สอบสวนเดิม)
+                // กรณีตรวจพบข้อมูลซ้ำ (HN หรือ ชื่อ-สกุล ตรงกันในวันที่สอบสวนเดียวกัน)
                 if (result && result.result === 'duplicate') {
                     pendingDuplicateInfo = result;
                     pendingPayload = payload;
@@ -1797,16 +1965,37 @@
         }
 
         /* =========================================================
-           โหมดแก้ไข & หน้าต่างหลังบันทึก / จัดการข้อมูลซ้ำ / เปลี่ยนชื่อ-HN
+           โหมดแก้ไข / โหมดอ่านอย่างเดียว และหน้าต่างยืนยันต่าง ๆ
            ========================================================= */
+        function setReadOnlyVisual(readOnly) {
+            const form = document.getElementById('pm25Form');
+            const dateHeaderBox = document.getElementById('dateHeaderBox');
+            const copyAddrBtn = document.getElementById('copyAddrBtn');
+
+            if (readOnly) {
+                form.classList.add('readonly-mode');
+                dateHeaderBox.classList.add('readonly-box');
+                if (copyAddrBtn) copyAddrBtn.disabled = true;
+            } else {
+                form.classList.remove('readonly-mode');
+                dateHeaderBox.classList.remove('readonly-box');
+                if (copyAddrBtn) copyAddrBtn.disabled = false;
+            }
+        }
+
         function enterEditModeState(rowId, fullname, hn) {
             isReadOnlyMode = false;
+            setReadOnlyVisual(false);
+
             document.getElementById('rowId').value = rowId;
             loadedIdentity = {
                 rowId: String(rowId || ''),
                 fullname: String(fullname || '').trim(),
                 hn: String(hn || '').trim()
             };
+
+            document.getElementById('bannerEditBtn').style.display = 'none';
+            document.getElementById('editCaseBtn').style.display = 'none';
 
             const submitBtn = document.getElementById('submitBtn');
             submitBtn.style.display = 'inline-flex';
@@ -1815,7 +2004,28 @@
             const banner = document.getElementById('modeBanner');
             const bannerText = document.getElementById('modeBannerText');
             banner.className = 'mode-banner edit-mode';
-            bannerText.textContent = `กำลังผูกกับข้อมูลแถวที่ ${rowId} (${fullname || '-'}${hn ? ' | HN: ' + hn : ''}) — หากแก้ไขแล้วกดบันทึก จะอัปเดตทับแถวเดิมอัตโนมัติ`;
+            bannerText.textContent = `โหมดแก้ไข: แถวที่ ${rowId} (${fullname || '-'}${hn ? ' | HN: ' + hn : ''}) — เมื่อกดบันทึกจะอัปเดตทับแถวเดิมอัตโนมัติ`;
+        }
+
+        function enableEditFromReadOnly() {
+            if (!currentLoadedCase) {
+                showToast('ไม่พบข้อมูลเคสที่จะแก้ไข', 'warning');
+                return;
+            }
+
+            isReadOnlyMode = false;
+            setReadOnlyVisual(false);
+
+            // ปลดล็อคอินพุตทั้งหมด แล้วจัดเงื่อนไขซ่อน/ปิดเฉพาะฟิลด์ที่ไม่ได้เลือก
+            const allInputs = document.querySelectorAll('#pm25Form input, #pm25Form select, #pm25Form textarea, #investigation_date');
+            allInputs.forEach(el => {
+                el.disabled = false;
+            });
+            updateConditionalUI();
+
+            const rowId = currentLoadedCase.rowId || '';
+            enterEditModeState(rowId, currentLoadedCase.fullname, currentLoadedCase.hn);
+            showToast('ปลดล็อคเข้าสู่โหมดแก้ไขเรียบร้อยแล้ว', 'info');
         }
 
         function openIdentityChangeModal(payload, nameChanged, hnChanged) {
@@ -1862,10 +2072,8 @@
             closeIdentityChangeModal();
 
             if (action === 'overwrite') {
-                // ยืนยันแก้ไขทับแถวเดิม (คง rowId เดิมไว้ และยังให้เซิร์ฟเวอร์เช็กเผื่อไปชนแถวอื่น)
                 await submitPayload(payloadToSend);
             } else if (action === 'create') {
-                // ลืมล้างหน้าจอ -> ต้องการบันทึกเป็นเคสใหม่ (ถอด rowId ออก)
                 payloadToSend.rowId = '';
                 await submitPayload(payloadToSend);
             }
@@ -1956,7 +2164,7 @@
         }
 
         /* =========================================================
-           Search & Load Existing Cases
+           Search & Load Existing Cases (เปิดดูแบบสีเทา Read-Only ทันที)
            ========================================================= */
         async function searchCase() {
             const keyword = document.getElementById('searchKeyword').value.trim();
@@ -1979,54 +2187,63 @@
                 }
 
                 tempSearchResults = data;
-                let html = `<div style="margin-bottom:4px; font-weight:600; color:#075985;">พบ ${data.length} รายการ (คลิกที่ชื่อเพื่อเลือก):</div>`;
+                resultDiv.innerHTML = '';
+
+                const heading = document.createElement('div');
+                heading.style.marginBottom = '4px';
+                heading.style.fontWeight = '600';
+                heading.style.color = '#075985';
+                heading.textContent = `พบ ${data.length} รายการ (คลิกที่ชื่อเพื่อเปิดดูข้อมูล):`;
+                resultDiv.appendChild(heading);
+
                 data.forEach((item, index) => {
                     const displayDate = item.investigation_date || item.interview_date || 'ไม่ระบุวันที่';
-                    const hnText = item.hn ? ` | HN: ${escapeHtml(item.hn)}` : '';
-                    html += `<button type="button" class="search-result-chip" onclick="openCaseModeModal(${index})">
-                        ${escapeHtml(item.fullname || 'ไม่ระบุชื่อ')}${hnText} (${escapeHtml(displayDate)})
-                    </button>`;
+                    const hnText = item.hn ? ` | HN: ${item.hn}` : '';
+
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'search-result-chip';
+                    chip.textContent = `${item.fullname || 'ไม่ระบุชื่อ'}${hnText} (${displayDate})`;
+
+                    chip.addEventListener('click', () => {
+                        resultDiv.querySelectorAll('.search-result-chip').forEach(btn => btn.classList.remove('active'));
+                        chip.classList.add('active');
+                        loadExistingCaseReadOnly(tempSearchResults[index]);
+                    });
+
+                    resultDiv.appendChild(chip);
                 });
-                resultDiv.innerHTML = html;
             } catch (err) {
                 console.error('Search Error:', err);
                 resultDiv.innerHTML = '<span style="color:#dc2626;">เกิดข้อผิดพลาดในการเชื่อมต่อเพื่อค้นหาข้อมูล</span>';
             }
         }
 
-        function openCaseModeModal(index) {
-            const item = tempSearchResults[index];
-            if (!item) return;
-            pendingSelectedCase = item;
-
-            const hnPart = item.hn ? ` (HN: ${item.hn})` : '';
-            const datePart = item.investigation_date ? ` วันที่สอบสวน: ${item.investigation_date}` : '';
-            document.getElementById('caseModeSummary').textContent =
-                `ผู้ป่วย: ${item.fullname || '-'}${hnPart}${datePart} — กรุณาเลือกรูปแบบการเปิดดูข้อมูล`;
-
-            document.getElementById('caseModeModal').classList.remove('hidden');
-        }
-
-        function closeCaseModeModal() {
-            document.getElementById('caseModeModal').classList.add('hidden');
-            pendingSelectedCase = null;
-        }
-
-        function applySelectedCase(allowEdit) {
-            const item = pendingSelectedCase;
-            closeCaseModeModal();
+        function loadExistingCaseReadOnly(item) {
             if (!item) return;
 
-            // รีเซ็ตฟอร์มก่อนเติมข้อมูลเดิม
-            isReadOnlyMode = false;
-            document.getElementById('pm25Form').reset();
+            currentLoadedCase = item;
+            loadedIdentity = {
+                rowId: String(item.rowId || ''),
+                fullname: String(item.fullname || '').trim(),
+                hn: String(item.hn || '').trim()
+            };
 
-            // ตั้งค่าวันที่สอบสวน
-            if (item.investigation_date) {
-                document.getElementById('investigation_date').value = item.investigation_date;
-            }
+            // 1. ปลดล็อคชั่วคราวเพื่อรีเซ็ตและเติมข้อมูลเดิมลงฟอร์มให้ครบทุกช่อง
+            isReadOnlyMode = true;
+            const form = document.getElementById('pm25Form');
+            const allInputs = document.querySelectorAll('#pm25Form input, #pm25Form select, #pm25Form textarea, #investigation_date');
+            allInputs.forEach(el => { el.disabled = false; });
+            form.reset();
 
-            // เติมข้อมูลลงทุกฟิลด์
+            // 2. เติมวันที่สอบสวน
+            const dateVal = item.investigation_date || item.interview_date || '';
+            document.getElementById('investigation_date').value = dateVal ? String(dateVal).substring(0, 10) : '';
+
+            // เก็บ rowId ไว้ใน hidden input เผื่อกดปุ่ม "แก้ไขข้อมูลนี้"
+            document.getElementById('rowId').value = item.rowId || '';
+
+            // 3. เติมค่าทุกฟิลด์ลงในฟอร์ม
             Object.keys(item).forEach(key => {
                 if (key === 'rowId' || key === 'timestamp' || key === 'investigation_date') return;
                 const val = item[key];
@@ -2049,53 +2266,55 @@
                             if (r.value === String(val)) r.checked = true;
                         });
                     } else if (elements[0].type === 'checkbox') {
-                        elements[0].checked = (String(val) === elements[0].value || String(val) === 'true');
+                        const strVal = String(val).trim();
+                        elements[0].checked = (strVal !== '' && strVal !== 'false' && strVal !== '0');
                     } else {
                         elements[0].value = val;
                     }
                 }
             });
 
-            // อัปเดตการแสดงผล Sub-panels ตามค่าที่เติมเข้ามา
+            // 4. เปิด/ซ่อน Sub-panel ตามข้อมูลจริงของเคส (ไม่ล้างค่าเพราะ isReadOnlyMode = true)
             updateConditionalUI();
+
+            // 5. ล็อคทุกช่องให้เป็นโหมดสีเทา Read-Only และแสดงปุ่ม "แก้ไขข้อมูลนี้"
+            setReadOnlyVisual(true);
+            allInputs.forEach(el => { el.disabled = true; });
+
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('bannerEditBtn').style.display = 'inline-flex';
+            document.getElementById('editCaseBtn').style.display = 'inline-flex';
 
             const banner = document.getElementById('modeBanner');
             const bannerText = document.getElementById('modeBannerText');
-            const submitBtn = document.getElementById('submitBtn');
-            const allInputs = document.querySelectorAll('#pm25Form input, #pm25Form select, #pm25Form textarea, #investigation_date');
+            const hnLabel = item.hn ? ` | HN: ${item.hn}` : '';
+            banner.className = 'mode-banner view-mode';
+            bannerText.textContent = `โหมดอ่านอย่างเดียว (สีเทา): ${item.fullname || '-'}${hnLabel} (แถวที่ ${item.rowId || '-'}) — กดปุ่ม "แก้ไขข้อมูลนี้" หากต้องการแก้ไข`;
 
-            if (allowEdit) {
-                isReadOnlyMode = false;
-                allInputs.forEach(el => { el.disabled = false; });
-                updateConditionalUI();
-                enterEditModeState(item.rowId || '', item.fullname, item.hn);
-                showToast('เข้าสู่โหมดแก้ไขข้อมูลแล้ว', 'info');
-            } else {
-                isReadOnlyMode = true;
-                document.getElementById('rowId').value = '';
-                loadedIdentity = { rowId: '', fullname: '', hn: '' };
-                allInputs.forEach(el => { el.disabled = true; });
-                submitBtn.style.display = 'none';
-                banner.className = 'mode-banner view-mode';
-                bannerText.textContent = `กำลังอยู่ในโหมดอ่านอย่างเดียว: ${item.fullname || '-'}`;
-                showToast('เปิดข้อมูลในโหมดอ่านอย่างเดียว', 'info');
-            }
+            banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast(`เปิดข้อมูลของ ${item.fullname || '-'} ในโหมดอ่านอย่างเดียว`, 'info');
         }
 
         function resetForm() {
             isReadOnlyMode = false;
+            currentLoadedCase = null;
             pendingDuplicateInfo = null;
             pendingPayload = null;
             pendingIdentityPayload = null;
             loadedIdentity = { rowId: '', fullname: '', hn: '' };
+
             closePostSaveModal();
             closeDuplicateModal();
             closeIdentityChangeModal();
+
+            setReadOnlyVisual(false);
             document.getElementById('pm25Form').reset();
             document.getElementById('rowId').value = '';
             document.getElementById('searchResultList').innerHTML = '';
             document.getElementById('searchKeyword').value = '';
             document.getElementById('modeBanner').className = 'mode-banner';
+            document.getElementById('bannerEditBtn').style.display = 'none';
+            document.getElementById('editCaseBtn').style.display = 'none';
 
             const allInputs = document.querySelectorAll('#pm25Form input, #pm25Form select, #pm25Form textarea, #investigation_date');
             allInputs.forEach(el => { el.disabled = false; });
@@ -2133,7 +2352,6 @@
             setTodayDate();
             updateConditionalUI();
 
-            // ดักจับการเปลี่ยนแปลงในฟอร์มเพื่ออัปเดตเงื่อนไขข้ามข้ออัตโนมัติ
             const form = document.getElementById('pm25Form');
             form.addEventListener('change', updateConditionalUI);
             form.addEventListener('submit', handleFormSubmit);
@@ -2152,17 +2370,22 @@
 
             // รองรับกด Enter ช่องรหัสผ่าน และช่องค้นหา
             const passInput = document.getElementById('passInput');
-            passInput.focus();
-            passInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') verifyPassword();
-            });
+            if (passInput) {
+                passInput.focus();
+                passInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') verifyPassword();
+                });
+            }
 
-            document.getElementById('searchKeyword').addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    searchCase();
-                }
-            });
+            const searchInput = document.getElementById('searchKeyword');
+            if (searchInput) {
+                searchInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        searchCase();
+                    }
+                });
+            }
         });
     </script>
 </body>
