@@ -1,0 +1,2762 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบสอบสวนโรคกรณีฝุ่นละอองขนาดไม่เกิน 2.5 ไมครอน (PM2.5)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           Design Tokens & Base Styling (Chakra Petch)
+           ========================================================= */
+        :root {
+            --primary: #0369a1;
+            --primary-dark: #075985;
+            --primary-light: #e0f2fe;
+            --primary-border: #bae6fd;
+            --teal: #0f766e;
+            --teal-light: #ccfbf1;
+            --teal-border: #99f6e4;
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --danger: #dc2626;
+            --danger-light: #fef2f2;
+            --warning: #b45309;
+            --warning-btn: #d97706;
+            --warning-btn-hover: #b45309;
+            --warning-light: #fffbeb;
+            --success: #15803d;
+            --success-light: #f0fdf4;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+            --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 15px 35px rgba(15, 23, 42, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Chakra Petch', sans-serif !important;
+        }
+
+        html,
+        body,
+        button,
+        input,
+        select,
+        textarea,
+        table,
+        th,
+        td,
+        legend {
+            font-family: 'Chakra Petch', sans-serif !important;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px 14px 60px;
+            line-height: 1.55;
+            font-size: 15px;
+        }
+
+        /* =========================================================
+           Top Navigation Bar
+           ========================================================= */
+        .top-bar {
+            max-width: 960px;
+            margin: 0 auto 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .top-bar-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .top-action-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 8px 15px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .top-action-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .top-action-btn.teal-link:hover {
+            background: var(--teal-light);
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+
+        /* =========================================================
+           Main Container & Header
+           ========================================================= */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 34px 36px 42px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border-top: 6px solid var(--primary);
+        }
+
+        .doc-header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .doc-header h1 {
+            margin: 0 0 8px;
+            color: var(--primary-dark);
+            font-size: 23px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .doc-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .date-header-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            flex-wrap: wrap;
+            justify-content: center;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .date-header-box.readonly-box {
+            background: #e2e8f0;
+            border-color: #94a3b8;
+        }
+
+        .date-header-box.readonly-box input:disabled {
+            background-color: #e2e8f0;
+            color: #334155;
+            -webkit-text-fill-color: #334155;
+            border-color: #94a3b8;
+        }
+
+        .date-header-box label {
+            margin: 0;
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .date-header-box input[type="date"] {
+            width: auto;
+            padding: 6px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+        }
+
+        /* =========================================================
+           Mode Banner & Search Section
+           ========================================================= */
+        .mode-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            flex-wrap: wrap;
+        }
+
+        .mode-banner-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .mode-banner.edit-mode {
+            display: flex;
+            background: var(--warning-light);
+            border: 1px solid #fcd34d;
+            color: var(--warning);
+        }
+
+        .mode-banner.view-mode {
+            display: flex;
+            background: #e2e8f0;
+            border: 1px solid #94a3b8;
+            color: #1e293b;
+        }
+
+        .search-section {
+            background: #f0f9ff;
+            padding: 16px 18px;
+            border-radius: var(--radius-md);
+            margin-bottom: 24px;
+            border: 1px solid var(--primary-border);
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-bar label {
+            margin: 0;
+            font-weight: 700;
+            color: var(--primary-dark);
+            white-space: nowrap;
+        }
+
+        .search-bar input {
+            flex: 1;
+            min-width: 220px;
+            padding: 9px 13px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            background: #fff;
+        }
+
+        .search-results {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .search-result-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            border: 1px solid var(--primary-border);
+            color: var(--primary-dark);
+            padding: 6px 13px;
+            border-radius: 999px;
+            margin: 6px 8px 0 0;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .search-result-chip:hover,
+        .search-result-chip.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* =========================================================
+           Section Fieldsets
+           ========================================================= */
+        fieldset {
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 22px;
+            margin: 0 0 28px;
+            background: var(--bg-subtle);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        fieldset.env-section {
+            border-color: var(--teal-border);
+            background: #f0fdfa;
+        }
+
+        legend {
+            font-size: 16.5px;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--primary);
+            padding: 7px 18px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            transition: background-color 0.2s ease;
+        }
+
+        fieldset.env-section legend {
+            background: var(--teal);
+        }
+
+        .section-note {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 10px 14px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 14px 0;
+            font-size: 14px;
+            color: #1e3a8a;
+        }
+
+        .skip-notice {
+            display: none;
+            background: var(--warning-light);
+            border: 1px solid #fcd34d;
+            color: var(--warning);
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            margin: 14px 0;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .skip-notice.visible {
+            display: block;
+        }
+
+        /* =========================================================
+           Read-Only Mode (โทนสีเทา อ่านอย่างเดียวจนกว่าจะกดปุ่มแก้ไข)
+           ========================================================= */
+        form.readonly-mode fieldset,
+        form.readonly-mode fieldset.env-section {
+            background: #e2e8f0;
+            border-color: #cbd5e1;
+        }
+
+        form.readonly-mode legend,
+        form.readonly-mode fieldset.env-section legend {
+            background: #64748b;
+        }
+
+        form.readonly-mode .question-block {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        form.readonly-mode .section-note {
+            background: #e2e8f0;
+            border-left-color: #64748b;
+            color: #334155;
+        }
+
+        form.readonly-mode .sub-panel {
+            background: #e2e8f0;
+            border-color: #94a3b8;
+        }
+
+        form.readonly-mode input[type="text"]:disabled,
+        form.readonly-mode input[type="number"]:disabled,
+        form.readonly-mode input[type="date"]:disabled,
+        form.readonly-mode select:disabled,
+        form.readonly-mode textarea:disabled {
+            background-color: #e2e8f0;
+            color: #334155;
+            -webkit-text-fill-color: #334155;
+            border-color: #cbd5e1;
+            opacity: 1;
+            cursor: not-allowed;
+        }
+
+        form.readonly-mode .option-item,
+        form.readonly-mode td.radio-cell {
+            color: #334155;
+            cursor: not-allowed;
+        }
+
+        form.readonly-mode input[type="radio"]:disabled,
+        form.readonly-mode input[type="checkbox"]:disabled {
+            accent-color: #475569;
+            cursor: not-allowed;
+        }
+
+        form.readonly-mode .table-wrap,
+        form.readonly-mode table {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        form.readonly-mode th {
+            background: #cbd5e1;
+            color: #334155;
+        }
+
+        form.readonly-mode td {
+            color: #334155;
+            border-color: #cbd5e1;
+        }
+
+        /* =========================================================
+           Questions, Grid & Inputs
+           ========================================================= */
+        .question-block {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-sm);
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .question-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .question-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .question-title {
+            display: block;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .question-header-row .question-title {
+            margin-bottom: 0;
+        }
+
+        .question-hint {
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-left: 4px;
+        }
+
+        .required-star {
+            color: var(--danger);
+            margin-left: 3px;
+        }
+
+        .row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .col {
+            flex: 1;
+            min-width: 175px;
+        }
+
+        .col-sm {
+            flex: 0 0 140px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 14.5px;
+            color: var(--text-main);
+            background: #fff;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.12);
+        }
+
+        input:disabled,
+        select:disabled,
+        textarea:disabled {
+            background-color: #f1f5f9;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .inline-input {
+            width: auto !important;
+            min-width: 170px;
+            padding: 5px 10px !important;
+            font-size: 14px !important;
+            margin-left: 6px;
+        }
+
+        .inline-number {
+            width: 110px !important;
+            padding: 6px 10px !important;
+            text-align: center;
+        }
+
+        /* =========================================================
+           Radio & Checkbox Layouts
+           ========================================================= */
+        .options-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            align-items: center;
+        }
+
+        .options-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 8px 16px;
+        }
+
+        .options-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+            gap: 8px 12px;
+        }
+
+        .option-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 400;
+            cursor: pointer;
+            font-size: 14.5px;
+            margin: 0;
+            user-select: none;
+        }
+
+        .option-item input[type="radio"],
+        .option-item input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            flex-shrink: 0;
+            margin: 0;
+        }
+
+        .sub-panel {
+            margin-top: 12px;
+            padding: 14px 16px;
+            background: #f8fafc;
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-sm);
+        }
+
+        .sub-panel.hidden {
+            display: none;
+        }
+
+        .disabled-section {
+            opacity: 0.45;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* =========================================================
+           Tables (Section 3 & Environmental Item 8)
+           ========================================================= */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: var(--radius-sm);
+            border: 1px solid #cbd5e1;
+            background: #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 580px;
+        }
+
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            font-size: 14.5px;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: var(--text-main);
+            font-weight: 700;
+            text-align: center;
+        }
+
+        th.text-left {
+            text-align: left;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        td.radio-cell {
+            text-align: center;
+            cursor: pointer;
+            width: 130px;
+        }
+
+        td.radio-cell input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* =========================================================
+           Buttons & Loading
+           ========================================================= */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 11px 24px;
+            font-size: 15.5px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 3px 10px rgba(3, 105, 161, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-warning {
+            background: var(--warning-btn);
+            color: #fff;
+            box-shadow: 0 3px 10px rgba(217, 119, 6, 0.25);
+        }
+
+        .btn-warning:hover {
+            background: var(--warning-btn-hover);
+        }
+
+        .btn-secondary {
+            background: #475569;
+            color: #fff;
+        }
+
+        .btn-secondary:hover {
+            background: #334155;
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+
+        .btn-sm {
+            padding: 6px 13px;
+            font-size: 13.5px;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #loadingBar {
+            display: none;
+            text-align: center;
+            color: var(--primary-dark);
+            font-weight: 600;
+            margin-top: 16px;
+            padding: 12px;
+            background: var(--primary-light);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--primary-border);
+        }
+
+        /* =========================================================
+           Modals & Toast
+           ========================================================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 16px;
+        }
+
+        .modal-overlay.hidden {
+            display: none;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            padding: 26px 28px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .modal-title-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .modal-title-row h2 {
+            margin: 0;
+            font-size: 18px;
+            color: var(--text-main);
+        }
+
+        .modal-desc {
+            margin: 0 0 16px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .modal-error {
+            color: var(--danger);
+            font-size: 13px;
+            font-weight: 600;
+            margin: 6px 0 0;
+            min-height: 20px;
+        }
+
+        .compare-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            margin: 10px 0 14px;
+            font-size: 13.5px;
+            line-height: 1.65;
+        }
+
+        .compare-row {
+            margin-bottom: 6px;
+        }
+
+        .compare-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .compare-badge-old {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #334155;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 6px;
+        }
+
+        .compare-badge-new {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 6px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .modal-actions .btn {
+            flex: 1;
+            padding: 10px 14px;
+            font-size: 14.5px;
+        }
+
+        #toastContainer {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 360px;
+        }
+
+        .toast {
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.25s ease;
+        }
+
+        .toast.success { background: var(--success); }
+        .toast.error { background: var(--danger); }
+        .toast.info { background: var(--primary); }
+        .toast.warning { background: var(--warning); }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================================
+           Responsive & Print Rules
+           ========================================================= */
+        @media (max-width: 640px) {
+            body { padding: 12px 8px 40px; }
+            .container { padding: 20px 16px 28px; }
+            fieldset { padding: 14px; }
+            .doc-header h1 { font-size: 19px; }
+            .inline-input { min-width: 100%; margin-left: 0; margin-top: 6px; }
+            #toastContainer { left: 16px; right: 16px; max-width: none; }
+        }
+
+        /* =========================================================
+           Print Layout (จัดหน้ากระดาษ A4 กระชับสวยงาม 1-2 หน้า)
+           ========================================================= */
+        @page {
+            size: A4 portrait;
+            margin: 8mm 10mm;
+        }
+
+        @media print {
+            body {
+                background: #fff !important;
+                color: #000 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                font-size: 10px !important;
+                line-height: 1.25 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .top-bar,
+            .search-section,
+            .mode-banner,
+            .btn-container,
+            #loadingBar,
+            .modal-overlay,
+            #toastContainer,
+            .no-print,
+            .doc-subtitle {
+                display: none !important;
+            }
+
+            .container {
+                box-shadow: none !important;
+                border-top: none !important;
+                border-radius: 0 !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+
+            /* หัวเอกสารแบบกระชับ บรรทัดเดียวพร้อมวันที่ด้านขวา */
+            .doc-header {
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                text-align: left !important;
+                gap: 10px !important;
+                margin-bottom: 6px !important;
+                padding-bottom: 5px !important;
+                border-bottom: 1.5px solid #0f172a !important;
+            }
+
+            .doc-header h1 {
+                font-size: 13.5px !important;
+                color: #000 !important;
+                margin: 0 !important;
+                line-height: 1.25 !important;
+            }
+
+            .date-header-box,
+            .date-header-box.readonly-box {
+                background: transparent !important;
+                border: none !important;
+                padding: 0 !important;
+                gap: 5px !important;
+                flex-wrap: nowrap !important;
+                font-size: 10.5px !important;
+            }
+
+            .date-header-box input[type="date"],
+            .date-header-box.readonly-box input:disabled {
+                padding: 1px 4px !important;
+                font-size: 10.5px !important;
+                border: none !important;
+                border-bottom: 1px solid #475569 !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                color: #000 !important;
+                -webkit-text-fill-color: #000 !important;
+            }
+
+            /* ปลด break-inside ที่ fieldset เพื่อให้ไหลต่อเนื่องไม่ทิ้งหน้าว่าง */
+            fieldset,
+            fieldset.env-section,
+            form.readonly-mode fieldset,
+            form.readonly-mode fieldset.env-section {
+                break-inside: auto !important;
+                page-break-inside: auto !important;
+                background: #fff !important;
+                border: 1px solid #64748b !important;
+                border-radius: 4px !important;
+                padding: 5px 8px 6px !important;
+                margin: 0 0 6px !important;
+            }
+
+            legend,
+            fieldset.env-section legend,
+            form.readonly-mode legend,
+            form.readonly-mode fieldset.env-section legend {
+                break-after: avoid !important;
+                page-break-after: avoid !important;
+                background: #e2e8f0 !important;
+                color: #000 !important;
+                border: 1px solid #475569 !important;
+                box-shadow: none !important;
+                font-size: 11px !important;
+                padding: 2px 10px !important;
+                border-radius: 3px !important;
+            }
+
+            /* เปลี่ยนการ์ดคำถามเป็นเส้นคั่นบางๆ เหมือนแบบฟอร์มเอกสารทางการ */
+            .question-block,
+            form.readonly-mode .question-block {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                background: #fff !important;
+                border: none !important;
+                border-bottom: 1px dotted #cbd5e1 !important;
+                border-radius: 0 !important;
+                padding: 3.5px 4px !important;
+                margin-bottom: 2px !important;
+            }
+
+            .question-block:last-child,
+            form.readonly-mode .question-block:last-child {
+                border-bottom: none !important;
+                margin-bottom: 0 !important;
+            }
+
+            .question-header-row {
+                margin-bottom: 3px !important;
+                gap: 4px !important;
+            }
+
+            .question-title {
+                font-size: 10.5px !important;
+                margin-bottom: 2.5px !important;
+                color: #000 !important;
+            }
+
+            .question-hint,
+            .field-label {
+                font-size: 9px !important;
+                color: #334155 !important;
+                margin-bottom: 1px !important;
+            }
+
+            .section-note,
+            form.readonly-mode .section-note {
+                background: #f1f5f9 !important;
+                border-left: 3px solid #334155 !important;
+                color: #000 !important;
+                padding: 3px 8px !important;
+                margin: 2px 0 4px !important;
+                font-size: 10px !important;
+            }
+
+            .skip-notice {
+                padding: 4px 8px !important;
+                margin: 4px 0 !important;
+                font-size: 9.5px !important;
+            }
+
+            .row {
+                gap: 6px !important;
+                flex-wrap: nowrap !important;
+            }
+
+            .col {
+                min-width: 0 !important;
+            }
+
+            .col-sm {
+                flex: 0 0 70px !important;
+                min-width: 0 !important;
+            }
+
+            /* ช่องกรอกข้อมูลแบบเส้นขีดใต้ สะอาดตา และซ่อน placeholder ตอนพิมพ์ */
+            input[type="text"],
+            input[type="number"],
+            input[type="date"],
+            select,
+            textarea,
+            form.readonly-mode input[type="text"]:disabled,
+            form.readonly-mode input[type="number"]:disabled,
+            form.readonly-mode input[type="date"]:disabled,
+            form.readonly-mode select:disabled,
+            form.readonly-mode textarea:disabled {
+                border: none !important;
+                border-bottom: 1px solid #64748b !important;
+                border-radius: 0 !important;
+                padding: 1px 4px !important;
+                font-size: 10px !important;
+                background: transparent !important;
+                color: #000 !important;
+                -webkit-text-fill-color: #000 !important;
+                box-shadow: none !important;
+                height: auto !important;
+                opacity: 1 !important;
+            }
+
+            input::placeholder,
+            textarea::placeholder {
+                color: transparent !important;
+            }
+
+            .inline-input {
+                min-width: 110px !important;
+                padding: 0 4px !important;
+                font-size: 10px !important;
+                margin-left: 4px !important;
+            }
+
+            .inline-number {
+                width: 55px !important;
+                padding: 0 4px !important;
+            }
+
+            /* จัดเรียงตัวเลือก Radio / Checkbox ให้แน่นและสมดุล */
+            .options-flex {
+                gap: 2px 12px !important;
+            }
+
+            .options-grid-2 {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 2px 8px !important;
+            }
+
+            .options-grid-4 {
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 2px 6px !important;
+            }
+
+            .option-item,
+            form.readonly-mode .option-item {
+                font-size: 9.8px !important;
+                gap: 4px !important;
+                color: #000 !important;
+                line-height: 1.25 !important;
+            }
+
+            .option-item input[type="radio"],
+            .option-item input[type="checkbox"] {
+                width: 11px !important;
+                height: 11px !important;
+                accent-color: #000 !important;
+            }
+
+            .sub-panel,
+            form.readonly-mode .sub-panel {
+                margin-top: 3px !important;
+                padding: 4px 7px !important;
+                background: #fff !important;
+                border: 1px dashed #94a3b8 !important;
+            }
+
+            .disabled-section {
+                opacity: 0.55 !important;
+            }
+
+            /* ตารางส่วนที่ 3 และแหล่งกำเนิดฝุ่นให้กระชับพอดีความกว้างกระดาษ A4 */
+            .table-wrap,
+            form.readonly-mode .table-wrap {
+                overflow: visible !important;
+                border: none !important;
+                background: #fff !important;
+            }
+
+            table,
+            form.readonly-mode table {
+                min-width: 0 !important;
+                width: 100% !important;
+                background: #fff !important;
+            }
+
+            tr {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            th,
+            td,
+            form.readonly-mode th,
+            form.readonly-mode td {
+                padding: 2.5px 5px !important;
+                font-size: 9.5px !important;
+                border: 1px solid #64748b !important;
+                color: #000 !important;
+                line-height: 1.2 !important;
+            }
+
+            th,
+            form.readonly-mode th {
+                background: #e2e8f0 !important;
+            }
+
+            td.radio-cell {
+                width: 82px !important;
+            }
+
+            td.radio-cell input[type="radio"] {
+                width: 11px !important;
+                height: 11px !important;
+                accent-color: #000 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         หน้าต่างรหัสผ่านบังคับก่อนเข้าใช้งาน (Authentication Modal)
+         ========================================================= -->
+    <div id="authOverlay" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-title-row">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <h2>ยืนยันตัวตนเข้าสู่ระบบ</h2>
+            </div>
+            <p class="modal-desc">กรุณาใส่รหัสผ่านเพื่อเข้าสู่ระบบแบบสอบสวนโรค PM2.5</p>
+            <input type="password" id="passInput" placeholder="รหัสผ่าน..." autocomplete="current-password">
+            <div id="authError" class="modal-error"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-primary" onclick="verifyPassword()">เข้าสู่ระบบ</button>
+                <button type="button" class="btn btn-outline" onclick="window.location.href='index.html'">กลับหน้าเลือก</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         หน้าต่างสรุปหลังบันทึกสำเร็จ (Post-Save Modal)
+         ========================================================= -->
+    <div id="postSaveModal" class="modal-overlay hidden">
+        <div class="modal-card" style="max-width: 430px;">
+            <div class="modal-title-row">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <h2 id="postSaveTitle">บันทึกข้อมูลสำเร็จ</h2>
+            </div>
+            <p class="modal-desc" id="postSaveDesc"></p>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
+                <button type="button" class="btn btn-primary" onclick="startNewCaseFromModal()">เริ่มบันทึกผู้ป่วยรายถัดไป (ล้างหน้าจอ)</button>
+                <button type="button" class="btn btn-secondary" onclick="closePostSaveModal()">อยู่หน้าเดิมเพื่อตรวจสอบ / แก้ไขต่อ</button>
+                <button type="button" class="btn btn-outline" onclick="printFromPostSaveModal()">พิมพ์แบบฟอร์มนี้</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         หน้าต่างแจ้งเตือนเมื่อพบเคสซ้ำ (HN หรือ ชื่อ-สกุล ตรงกันในวันเดียวกัน)
+         ========================================================= -->
+    <div id="duplicateModal" class="modal-overlay hidden">
+        <div class="modal-card" style="max-width: 440px;">
+            <div class="modal-title-row">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <h2>พบข้อมูลซ้ำในระบบ</h2>
+            </div>
+            <p class="modal-desc" id="duplicateDesc" style="margin-bottom: 8px;"></p>
+            <div id="duplicateCompareBox" class="compare-box"></div>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
+                <button type="button" class="btn btn-primary" id="btnOverwriteDup" onclick="resolveDuplicate('overwrite')">บันทึกทับข้อมูลเดิม</button>
+                <button type="button" class="btn btn-secondary" onclick="resolveDuplicate('create')">บันทึกเพิ่มเป็นรายการใหม่</button>
+                <button type="button" class="btn btn-outline" onclick="closeDuplicateModal()">ยกเลิก</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         หน้าต่างยืนยันเมื่อมีการเปลี่ยน ชื่อ-สกุล หรือ HN ขณะอยู่ในโหมดแก้ไข
+         ========================================================= -->
+    <div id="identityChangeModal" class="modal-overlay hidden">
+        <div class="modal-card" style="max-width: 450px;">
+            <div class="modal-title-row">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <h2>ยืนยันการเปลี่ยนแปลงข้อมูลผู้ป่วย</h2>
+            </div>
+            <p class="modal-desc" id="identityChangeDesc" style="margin-bottom: 8px;"></p>
+            <div id="identityCompareBox" class="compare-box"></div>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
+                <button type="button" class="btn btn-primary" id="btnConfirmOverwriteIdentity" onclick="resolveIdentityChange('overwrite')">ยืนยันแก้ไขข้อมูลเดิม (ทับแถวเดิม)</button>
+                <button type="button" class="btn btn-secondary" onclick="resolveIdentityChange('create')">บันทึกเป็นเคสผู้ป่วยรายใหม่ (เพิ่มแถวใหม่)</button>
+                <button type="button" class="btn btn-outline" onclick="closeIdentityChangeModal()">ยกเลิก (กลับไปตรวจสอบ)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer"></div>
+
+    <!-- แถบปุ่มด้านบน -->
+    <div class="top-bar">
+        <div class="top-bar-group">
+            <a href="index.html" class="top-action-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                หน้าเลือกแบบฟอร์ม
+            </a>
+            <a href="screening.html" class="top-action-btn teal-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+                ไปหน้าแบบคัดกรอง
+            </a>
+        </div>
+        <div class="top-bar-group">
+            <button type="button" class="top-action-btn" onclick="window.print()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                พิมพ์แบบฟอร์ม
+            </button>
+            <a href="https://praetinee.github.io/JanWorkspace/" class="top-action-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Workspace
+            </a>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         กล่องแบบฟอร์มหลัก
+         ========================================================= -->
+    <div class="container">
+        <div class="doc-header">
+            <h1>แบบสอบสวนโรคกรณีฝุ่นละอองขนาดไม่เกิน 2.5 ไมครอน (PM2.5)</h1>
+            <div class="doc-subtitle">ระบบบันทึกข้อมูลคลินิกมลพิษ เชื่อมต่อ Google Sheets อัตโนมัติ</div>
+            <div id="dateHeaderBox" class="date-header-box">
+                <label for="investigation_date">วันที่:</label>
+                <input type="date" id="investigation_date" name="investigation_date" form="pm25Form" required>
+            </div>
+        </div>
+
+        <!-- แถบแสดงสถานะโหมด (อ่านอย่างเดียว / แก้ไข) -->
+        <div id="modeBanner" class="mode-banner">
+            <span id="modeBannerText"></span>
+            <div class="mode-banner-actions">
+                <button type="button" id="bannerEditBtn" class="btn btn-warning btn-sm" style="display: none;" onclick="enableEditFromReadOnly()">
+                    แก้ไขข้อมูลนี้
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetForm()">กลับสู่โหมดบันทึกเคสใหม่</button>
+            </div>
+        </div>
+
+        <!-- แถบค้นหาเคสเก่า -->
+        <div class="search-section">
+            <div class="search-bar">
+                <label for="searchKeyword">ค้นหาเคสเก่า:</label>
+                <input type="text" id="searchKeyword" placeholder="พิมพ์ชื่อ-สกุล หรือรหัสผู้ป่วย HN เพื่อดึงข้อมูลเดิมมาดู/แก้ไข">
+                <button type="button" class="btn btn-primary btn-sm" onclick="searchCase()">ค้นหา</button>
+            </div>
+            <div id="searchResultList" class="search-results"></div>
+        </div>
+
+        <form id="pm25Form">
+            <!-- เก็บ rowId กรณีแก้ไขแถวเดิมใน Google Sheets -->
+            <input type="hidden" id="rowId" name="rowId" value="">
+
+            <!-- =====================================================
+                 ส่วนที่ 1 ข้อมูลทั่วไป
+                 ===================================================== -->
+            <fieldset>
+                <legend>ส่วนที่ 1 ข้อมูลทั่วไป</legend>
+
+                <!-- ข้อ 1, 2 -->
+                <div class="question-block">
+                    <div class="row">
+                        <div class="col" style="flex: 2; min-width: 240px;">
+                            <label class="question-title" for="fullname">1. ชื่อ-สกุล <span class="required-star">*</span></label>
+                            <input type="text" id="fullname" name="fullname" placeholder="ระบุคำนำหน้า ชื่อ และนามสกุล" required>
+                        </div>
+                        <div class="col" style="min-width: 170px;">
+                            <label class="question-title" for="hn">รหัสผู้ป่วย HN</label>
+                            <input type="text" id="hn" name="hn" placeholder="ระบุรหัส HN">
+                        </div>
+                        <div class="col-sm">
+                            <label class="question-title" for="age">2. อายุ (ปี)</label>
+                            <input type="number" id="age" name="age" min="0" max="130" placeholder="ปี">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 3 เพศ -->
+                <div class="question-block">
+                    <span class="question-title">3. เพศ</span>
+                    <div class="options-flex">
+                        <label class="option-item"><input type="radio" name="gender" value="ชาย"> 1) ชาย</label>
+                        <label class="option-item"><input type="radio" name="gender" value="หญิง"> 2) หญิง</label>
+                        <label class="option-item"><input type="radio" name="gender" value="เพศทางเลือก (LGBTQ+)"> 3) เพศทางเลือก (LGBTQ+)</label>
+                    </div>
+                </div>
+
+                <!-- ข้อ 4 อาชีพหลัก -->
+                <div class="question-block">
+                    <span class="question-title">4. อาชีพหลัก</span>
+                    <div class="options-grid-2">
+                        <label class="option-item"><input type="radio" name="occupation" value="รับราชการ/รัฐวิสาหกิจ"> 1) รับราชการ/รัฐวิสาหกิจ</label>
+                        <label class="option-item"><input type="radio" name="occupation" value="พนักงานบริษัท/เอกชน"> 2) พนักงานบริษัท/เอกชน</label>
+                        <label class="option-item"><input type="radio" name="occupation" value="นักเรียน/นักศึกษา"> 3) นักเรียน/นักศึกษา</label>
+                        <label class="option-item"><input type="radio" name="occupation" value="เกษตรกร"> 4) เกษตรกร</label>
+                        <label class="option-item"><input type="radio" name="occupation" value="รับจ้างทั่วไป"> 5) รับจ้างทั่วไป</label>
+                        <label class="option-item"><input type="radio" name="occupation" value="ค้าขาย/ธุรกิจส่วนตัว"> 6) ค้าขาย/ธุรกิจส่วนตัว</label>
+                        <label class="option-item"><input type="radio" name="occupation" value="ว่างงาน/ไม่มีงานทำแน่นอน"> 7) ว่างงาน/ไม่มีงานทำแน่นอน</label>
+                        <label class="option-item">
+                            <input type="radio" name="occupation" value="อื่นๆ" id="occOtherRadio"> 8) อื่นๆ ระบุ
+                            <input type="text" name="occupation_other" id="occupation_other" class="inline-input" placeholder="ระบุอาชีพ" disabled>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ข้อ 5 ที่อยู่ปัจจุบัน -->
+                <div class="question-block">
+                    <span class="question-title">5. ที่อยู่ปัจจุบัน</span>
+                    <div class="row">
+                        <div class="col-sm">
+                            <label class="field-label" for="addr_moo">หมู่ที่</label>
+                            <input type="text" id="addr_moo" name="addr_moo" placeholder="หมู่ที่">
+                        </div>
+                        <div class="col">
+                            <label class="field-label" for="addr_tambon">ตำบล</label>
+                            <input type="text" id="addr_tambon" name="addr_tambon" placeholder="ตำบล">
+                        </div>
+                        <div class="col">
+                            <label class="field-label" for="addr_amphoe">อำเภอ</label>
+                            <input type="text" id="addr_amphoe" name="addr_amphoe" placeholder="อำเภอ">
+                        </div>
+                        <div class="col">
+                            <label class="field-label" for="addr_province">จังหวัด</label>
+                            <input type="text" id="addr_province" name="addr_province" placeholder="จังหวัด">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 6 ระยะเวลาที่พักอาศัย -->
+                <div class="question-block">
+                    <label class="question-title" for="duration_stay_years">
+                        6. ระยะเวลาที่ท่านพักอาศัยอยู่ในพื้นที่ปัจจุบัน
+                        <span class="question-hint">(รวมถึงการมาทำงานหรือมาเรียนในพื้นที่ด้วย)</span>
+                    </label>
+                    <div class="options-flex">
+                        <span>ระบุ</span>
+                        <input type="number" step="0.1" min="0" id="duration_stay_years" name="duration_stay_years" class="inline-number" placeholder="0">
+                        <span>ปี</span>
+                    </div>
+                </div>
+
+                <!-- ข้อ 7 สถานที่อยู่/ทำงาน/เรียน -->
+                <div class="question-block">
+                    <span class="question-title">7. สถานที่อยู่/ทำงาน/เรียน</span>
+                    <div class="options-flex">
+                        <label class="option-item"><input type="radio" name="work_location_type" value="ที่เดียวกับที่อยู่ปัจจุบัน"> 1) ที่เดียวกับที่อยู่ปัจจุบัน</label>
+                        <label class="option-item"><input type="radio" name="work_location_type" value="ที่อื่น"> 2) ที่อื่น (โปรดระบุ)</label>
+                    </div>
+                    <div id="workLocationPanel" class="sub-panel hidden">
+                        <div class="row">
+                            <div class="col">
+                                <label class="field-label" for="work_tambon">ตำบล</label>
+                                <input type="text" id="work_tambon" name="work_tambon" placeholder="ระบุตำบล">
+                            </div>
+                            <div class="col">
+                                <label class="field-label" for="work_amphoe">อำเภอ</label>
+                                <input type="text" id="work_amphoe" name="work_amphoe" placeholder="ระบุอำเภอ">
+                            </div>
+                            <div class="col">
+                                <label class="field-label" for="work_province">จังหวัด</label>
+                                <input type="text" id="work_province" name="work_province" placeholder="ระบุจังหวัด">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 8 ลักษณะการทำงาน -->
+                <div class="question-block">
+                    <span class="question-title">8. ลักษณะการทำงาน <span class="question-hint">(ตอบได้มากกว่า 1 ข้อ)</span></span>
+                    <div class="options-grid-2">
+                        <label class="option-item"><input type="checkbox" name="work_type" value="ทำงานกลางแจ้ง" id="workOutdoorCheck"> 1) ทำงานกลางแจ้ง</label>
+                        <label class="option-item"><input type="checkbox" name="work_type" value="ทำงานในอาคารหรือห้องแบบเปิดโล่งแต่ไม่มีเครื่องปรับอากาศ"> 2) ทำงานในอาคารหรือห้องแบบเปิดโล่งแต่ไม่มีเครื่องปรับอากาศ</label>
+                        <label class="option-item"><input type="checkbox" name="work_type" value="ทำงานในอาคาร หรือ ห้องที่มีเครื่องปรับอากาศ"> 3) ทำงานในอาคาร หรือ ห้องที่มีเครื่องปรับอากาศ</label>
+                        <label class="option-item">
+                            <input type="checkbox" name="work_type" value="อื่น ๆ" id="workOtherCheck"> 4) อื่น ๆ ระบุ
+                            <input type="text" name="work_type_other" id="work_type_other" class="inline-input" placeholder="ระบุลักษณะงาน" disabled>
+                        </label>
+                    </div>
+                    <div id="outdoorHoursPanel" class="sub-panel hidden">
+                        <div class="options-flex">
+                            <span style="font-weight: 500;">กรณีตอบ “ทำงานกลางแจ้ง” โปรดระบุระยะเวลาทำงานกลางแจ้งต่อวัน (โดยประมาณ):</span>
+                            <input type="number" step="0.5" min="0" max="24" name="outdoor_hours_per_day" id="outdoor_hours_per_day" class="inline-number" placeholder="ชม.">
+                            <span>ชั่วโมง/วัน</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 9 โรคประจำตัว -->
+                <div class="question-block">
+                    <span class="question-title">9. ท่านมีโรคประจำตัวที่ได้รับการวินิจฉัยจากแพทย์ หรือไม่</span>
+                    <div class="options-flex">
+                        <label class="option-item"><input type="radio" name="has_congenital_disease" value="ไม่มี"> 1) ไม่มี (ข้ามไปข้อต่อไป)</label>
+                        <label class="option-item"><input type="radio" name="has_congenital_disease" value="มี"> 2) มี</label>
+                    </div>
+                    <div id="congenitalPanel" class="sub-panel hidden">
+                        <div style="font-weight: 600; margin-bottom: 8px; font-size: 14px;">โปรดระบุโรคประจำตัวที่เป็น <span class="question-hint">(ตอบได้มากกว่า 1 ข้อ)</span></div>
+                        <div class="options-grid-2">
+                            <label class="option-item"><input type="checkbox" name="congenital_diseases" value="โรคหืด"> 1) โรคหืด</label>
+                            <label class="option-item"><input type="checkbox" name="congenital_diseases" value="โรคปอดอุดกั้นเรื้อรัง"> 2) โรคปอดอุดกั้นเรื้อรัง</label>
+                            <label class="option-item"><input type="checkbox" name="congenital_diseases" value="โรคความดันโลหิตสูง"> 3) โรคความดันโลหิตสูง</label>
+                            <label class="option-item"><input type="checkbox" name="congenital_diseases" value="โรคเบาหวาน"> 4) โรคเบาหวาน</label>
+                            <label class="option-item"><input type="checkbox" name="congenital_diseases" value="โรคหัวใจขาดเลือด"> 5) โรคหัวใจขาดเลือด</label>
+                            <label class="option-item"><input type="checkbox" name="congenital_diseases" value="โรคภูมิแพ้ผิวหนัง"> 6) โรคภูมิแพ้ผิวหนัง</label>
+                            <label class="option-item"><input type="checkbox" name="congenital_diseases" value="โรคภูมิแพ้ทางเดินหายใจ"> 7) โรคภูมิแพ้ทางเดินหายใจ</label>
+                            <label class="option-item">
+                                <input type="checkbox" name="congenital_diseases" value="โรคอื่นๆ" id="diseaseOtherCheck"> 8) โรคอื่นๆ ระบุ
+                                <input type="text" name="congenital_disease_other" id="congenital_disease_other" class="inline-input" placeholder="ระบุโรคอื่นๆ" disabled>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 10 การสูบบุหรี่ -->
+                <div class="question-block">
+                    <span class="question-title">10. ปัจจุบันท่านสูบบุหรี่หรือไม่</span>
+                    <div class="options-flex">
+                        <label class="option-item"><input type="radio" name="smoking_status" value="ไม่สูบ"> 1) ไม่สูบ</label>
+                        <label class="option-item"><input type="radio" name="smoking_status" value="สูบ"> 2) สูบ</label>
+                        <label class="option-item"><input type="radio" name="smoking_status" value="เคยสูบแต่เลิกสูบแล้ว"> 3) เคยสูบแต่เลิกสูบแล้ว</label>
+                    </div>
+                </div>
+
+                <!-- ข้อ 11 สมาชิกในบ้านสูบบุหรี่ -->
+                <div class="question-block">
+                    <span class="question-title">11. สมาชิกในบ้านของท่านสูบบุหรี่หรือไม่</span>
+                    <div class="options-flex">
+                        <label class="option-item"><input type="radio" name="family_smoking_status" value="ไม่สูบ"> 1) ไม่สูบ</label>
+                        <label class="option-item"><input type="radio" name="family_smoking_status" value="สูบ"> 2) สูบ</label>
+                        <label class="option-item"><input type="radio" name="family_smoking_status" value="เคยสูบแต่เลิกสูบแล้ว"> 3) เคยสูบแต่เลิกสูบแล้ว</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- =====================================================
+                 ส่วนที่ 2 ประวัติการเจ็บป่วย
+                 ===================================================== -->
+            <fieldset>
+                <legend>ส่วนที่ 2 ประวัติการเจ็บป่วย</legend>
+
+                <div class="section-note">
+                    <strong>1. ในช่วง 7 วันที่ผ่านมาจนถึงปัจจุบัน ท่านมีอาการดังต่อไปนี้หรือไม่</strong>
+                </div>
+
+                <!-- 1.1 อาการระบบทางเดินหายใจ -->
+                <div class="question-block">
+                    <span class="question-title">1.1 อาการระบบทางเดินหายใจ</span>
+                    <div class="options-flex">
+                        <label class="option-item"><input type="radio" name="has_resp_symptoms" value="ไม่มี"> 1) ไม่มี</label>
+                        <label class="option-item"><input type="radio" name="has_resp_symptoms" value="มี"> 2) มี (ระบุอาการ)</label>
+                    </div>
+                    <div id="respPanel" class="sub-panel hidden">
+                        <div class="options-grid-4">
+                            <label class="option-item"><input type="checkbox" name="resp_symptoms" value="คัดจมูก"> 1) คัดจมูก</label>
+                            <label class="option-item"><input type="checkbox" name="resp_symptoms" value="แสบจมูก"> 2) แสบจมูก</label>
+                            <label class="option-item"><input type="checkbox" name="resp_symptoms" value="เลือดกำเดาไหล"> 3) เลือดกำเดาไหล</label>
+                            <label class="option-item"><input type="checkbox" name="resp_symptoms" value="มีน้ำมูก"> 4) มีน้ำมูก</label>
+                            <label class="option-item"><input type="checkbox" name="resp_symptoms" value="แสบคอ"> 5) แสบคอ</label>
+                            <label class="option-item"><input type="checkbox" name="resp_symptoms" value="เสียงแหบ"> 6) เสียงแหบ</label>
+                            <label class="option-item"><input type="checkbox" name="resp_symptoms" value="ไอมากขึ้นกว่าปกติ"> 7) ไอมากขึ้นกว่าปกติ</label>
+                            <label class="option-item"><input type="checkbox" name="resp_symptoms" value="ไอ/ไอแห้ง ๆ"> 8) ไอ/ไอแห้ง ๆ</label>
+                            <label class="option-item"><input type="checkbox" name="resp_symptoms" value="หายใจมีเสียงหวีด"> 9) หายใจมีเสียงหวีด</label>
+                            <label class="option-item"><input type="checkbox" name="resp_symptoms" value="เหนื่อยง่าย"> 10) เหนื่อยง่าย</label>
+                            <label class="option-item"><input type="checkbox" name="resp_symptoms" value="หอบเหนื่อย"> 11) หอบเหนื่อย</label>
+                            <label class="option-item"><input type="checkbox" name="resp_symptoms" value="หอบเหนื่อยมากกว่าปกติ"> 12) หอบเหนื่อยมากกว่าปกติ</label>
+                            <label class="option-item"><input type="checkbox" name="resp_symptoms" value="หายใจลำบาก"> 13) หายใจลำบาก</label>
+                            <label class="option-item"><input type="checkbox" name="resp_symptoms" value="แน่นหน้าอก"> 14) แน่นหน้าอก</label>
+                            <label class="option-item"><input type="checkbox" name="resp_symptoms" value="ไอมีเสมหะ"> 15) ไอมีเสมหะ</label>
+                            <label class="option-item"><input type="checkbox" name="resp_symptoms" value="เสมหะเปลี่ยนสี"> 16) เสมหะเปลี่ยนสี</label>
+                            <label class="option-item"><input type="checkbox" name="resp_symptoms" value="มีเสมหะมากขึ้นกว่าปกติ"> 17) มีเสมหะมากขึ้นกว่าปกติ</label>
+                            <label class="option-item" style="grid-column: 1 / -1;">
+                                <input type="checkbox" name="resp_symptoms" value="อื่น ๆ" id="respOtherCheck"> 18) อื่น ๆ ระบุ
+                                <input type="text" name="resp_symptoms_other" id="resp_symptoms_other" class="inline-input" placeholder="ระบุอาการเพิ่มเติม" disabled>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.2 อาการระบบโรคหัวใจและหลอดเลือด -->
+                <div class="question-block">
+                    <span class="question-title">1.2 อาการระบบโรคหัวใจและหลอดเลือด</span>
+                    <div class="options-flex">
+                        <label class="option-item"><input type="radio" name="has_cardio_symptoms" value="ไม่มี"> 1) ไม่มี</label>
+                        <label class="option-item"><input type="radio" name="has_cardio_symptoms" value="มี"> 2) มี (ระบุอาการ)</label>
+                    </div>
+                    <div id="cardioPanel" class="sub-panel hidden">
+                        <div class="options-grid-2">
+                            <label class="option-item"><input type="checkbox" name="cardio_symptoms" value="เจ็บเค้นบริเวณอกอย่างรุนแรง (เฉียบพลัน/ขณะพักนานกว่า 20 นาที)"> 1) เจ็บเค้นบริเวณอกอย่างรุนแรง (เฉียบพลัน/ขณะพักนานกว่า 20 นาที)</label>
+                            <label class="option-item"><input type="checkbox" name="cardio_symptoms" value="เหนื่อยมากกว่าปกติขณะออกแรง"> 2) เหนื่อยมากกว่าปกติขณะออกแรง</label>
+                            <label class="option-item"><input type="checkbox" name="cardio_symptoms" value="ใจสั่น/ใจเต้นเร็ว"> 3) ใจสั่น/ใจเต้นเร็ว</label>
+                            <label class="option-item"><input type="checkbox" name="cardio_symptoms" value="นอนราบไม่ได้ (ต้องนอนหัวสูง)"> 4) นอนราบไม่ได้ (ต้องนอนหัวสูง)</label>
+                            <label class="option-item"><input type="checkbox" name="cardio_symptoms" value="วิงเวียนหน้ามืด"> 5) วิงเวียนหน้ามืด</label>
+                            <label class="option-item"><input type="checkbox" name="cardio_symptoms" value="เหงื่อออก"> 6) เหงื่อออก</label>
+                            <label class="option-item"><input type="checkbox" name="cardio_symptoms" value="เท้าบวม"> 7) เท้าบวม</label>
+                            <label class="option-item">
+                                <input type="checkbox" name="cardio_symptoms" value="อื่น ๆ" id="cardioOtherCheck"> 8) อื่น ๆ ระบุ
+                                <input type="text" name="cardio_symptoms_other" id="cardio_symptoms_other" class="inline-input" placeholder="ระบุอาการเพิ่มเติม" disabled>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.3 อาการทางตา -->
+                <div class="question-block">
+                    <span class="question-title">1.3 อาการทางตา</span>
+                    <div class="options-flex">
+                        <label class="option-item"><input type="radio" name="has_eye_symptoms" value="ไม่มี"> 1) ไม่มี</label>
+                        <label class="option-item"><input type="radio" name="has_eye_symptoms" value="มี"> 2) มี (ระบุอาการ)</label>
+                    </div>
+                    <div id="eyePanel" class="sub-panel hidden">
+                        <div class="options-grid-4">
+                            <label class="option-item"><input type="checkbox" name="eye_symptoms" value="ตาแดง"> 1) ตาแดง</label>
+                            <label class="option-item"><input type="checkbox" name="eye_symptoms" value="แสบตา"> 2) แสบตา</label>
+                            <label class="option-item"><input type="checkbox" name="eye_symptoms" value="เคืองตา"> 3) เคืองตา</label>
+                            <label class="option-item"><input type="checkbox" name="eye_symptoms" value="น้ำตาไหลมาก"> 4) น้ำตาไหลมาก</label>
+                            <label class="option-item"><input type="checkbox" name="eye_symptoms" value="คันตา"> 5) คันตา</label>
+                            <label class="option-item"><input type="checkbox" name="eye_symptoms" value="มีสารคัดหลั่ง / มีขี้ตา"> 6) มีสารคัดหลั่ง / มีขี้ตา</label>
+                            <label class="option-item"><input type="checkbox" name="eye_symptoms" value="มองภาพไม่ชัด"> 7) มองภาพไม่ชัด</label>
+                            <label class="option-item" style="grid-column: 1 / -1;">
+                                <input type="checkbox" name="eye_symptoms" value="อื่น ๆ" id="eyeOtherCheck"> 8) อื่น ๆ ระบุ
+                                <input type="text" name="eye_symptoms_other" id="eye_symptoms_other" class="inline-input" placeholder="ระบุอาการเพิ่มเติม" disabled>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.4 อาการทางผิวหนัง -->
+                <div class="question-block">
+                    <span class="question-title">1.4 อาการทางผิวหนัง</span>
+                    <div class="options-flex">
+                        <label class="option-item"><input type="radio" name="has_skin_symptoms" value="ไม่มี"> 1) ไม่มี</label>
+                        <label class="option-item"><input type="radio" name="has_skin_symptoms" value="มี"> 2) มี (ระบุอาการ)</label>
+                    </div>
+                    <div id="skinPanel" class="sub-panel hidden">
+                        <div class="options-grid-2">
+                            <label class="option-item"><input type="checkbox" name="skin_symptoms" value="มีผื่นแดง"> 1) มีผื่นแดง</label>
+                            <label class="option-item"><input type="checkbox" name="skin_symptoms" value="คันตามร่างกาย"> 2) คันตามร่างกาย</label>
+                            <label class="option-item"><input type="checkbox" name="skin_symptoms" value="มีตุ่มแดง"> 3) มีตุ่มแดง</label>
+                            <label class="option-item"><input type="checkbox" name="skin_symptoms" value="มีตุ่มน้ำ"> 4) มีตุ่มน้ำ</label>
+                            <label class="option-item"><input type="checkbox" name="skin_symptoms" value="ผิวหนังเป็นขุย/ลอก"> 5) ผิวหนังเป็นขุย/ลอก</label>
+                            <label class="option-item"><input type="checkbox" name="skin_symptoms" value="มีผื่นบวม นูน แดง อันอาจเป็นอาการของโรคผื่นลมพิษ"> 6) มีผื่นบวม นูน แดง อันอาจเป็นอาการของโรคผื่นลมพิษ</label>
+                            <label class="option-item" style="grid-column: 1 / -1;">
+                                <input type="checkbox" name="skin_symptoms" value="อื่น ๆ" id="skinOtherCheck"> 7) อื่น ๆ ระบุ
+                                <input type="text" name="skin_symptoms_other" id="skin_symptoms_other" class="inline-input" placeholder="ระบุอาการเพิ่มเติม" disabled>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- แจ้งเตือนเงื่อนไขข้ามข้อ 2-4 -->
+                <div id="skipTreatmentNotice" class="skip-notice">
+                    หมายเหตุ: ผู้ป่วยตอบว่า “ไม่มี” ในทั้ง 4 ระบบอาการข้างต้น ระบบจึงปิดการใช้งานข้อ 2–4 อัตโนมัติ (สามารถข้ามไปทำส่วนที่ 3 ได้เลย)
+                </div>
+
+                <!-- กลุ่มข้อ 2, 3, 4 (ประวัติการรักษา) -->
+                <div id="treatmentQuestionsWrapper">
+                    <!-- ข้อ 2 -->
+                    <div class="question-block">
+                        <span class="question-title">2. ในช่วง 7 วันที่ผ่านมาจนถึงปัจจุบัน ท่านเข้ารับการรักษาใน 4 กลุ่มโรคข้างต้น อย่างไร <span class="question-hint">(อาการจากข้อ 1)</span></span>
+                        <div class="options-flex">
+                            <label class="option-item"><input type="radio" name="treatment_history" value="ไม่ได้รักษา"> 1) ไม่ได้รักษา</label>
+                            <label class="option-item"><input type="radio" name="treatment_history" value="รักษา"> 2) รักษา</label>
+                        </div>
+                        <div id="treatmentMethodPanel" class="sub-panel hidden">
+                            <div style="font-weight: 600; margin-bottom: 8px; font-size: 14px;">โปรดระบุวิธีการรักษา:</div>
+                            <div class="options-flex">
+                                <label class="option-item"><input type="radio" name="treatment_method" value="ซื้อยารับประทานเอง"> 1) ซื้อยารับประทานเอง</label>
+                                <label class="option-item"><input type="radio" name="treatment_method" value="เข้ารับการรักษา ณ สถานพยาบาล"> 2) เข้ารับการรักษา ณ สถานพยาบาล</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ข้อ 3 & 4 (แสดง/เปิดใช้งานเมื่อรักษา ณ สถานพยาบาล) -->
+                    <div id="hospitalDetailsWrapper">
+                        <div class="question-block">
+                            <label class="question-title" for="hospital_name">3. สถานพยาบาลที่เข้ารับการรักษา</label>
+                            <input type="text" id="hospital_name" name="hospital_name" placeholder="ระบุชื่อโรงพยาบาล / คลินิก / รพ.สต.">
+                        </div>
+
+                        <div class="question-block">
+                            <span class="question-title">4. แผนกที่เข้ารับการรักษา</span>
+                            <div class="options-flex">
+                                <label class="option-item"><input type="radio" name="hospital_department" value="แผนกฉุกเฉิน"> แผนกฉุกเฉิน</label>
+                                <label class="option-item"><input type="radio" name="hospital_department" value="แผนกผู้ป่วยนอก"> แผนกผู้ป่วยนอก</label>
+                                <label class="option-item"><input type="radio" name="hospital_department" value="แผนกผู้ป่วยใน"> แผนกผู้ป่วยใน</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- =====================================================
+                 ส่วนที่ 3 พฤติกรรมการป้องกันฝุ่น PM2.5
+                 ===================================================== -->
+            <fieldset>
+                <legend>ส่วนที่ 3 พฤติกรรมการป้องกันฝุ่น PM2.5 (ในช่วง 7 วันที่ผ่านมาจนถึงปัจจุบัน)</legend>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="text-left">รายการประเมิน</th>
+                                <th>ปฏิบัติเป็นประจำ</th>
+                                <th>ปฏิบัติบางครั้ง</th>
+                                <th>ไม่เคยปฏิบัติ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1. ตรวจเช็คค่าฝุ่น PM2.5 ก่อนออกจากที่พักอาศัย</td>
+                                <td class="radio-cell"><input type="radio" name="behavior_1" value="ปฏิบัติเป็นประจำ"></td>
+                                <td class="radio-cell"><input type="radio" name="behavior_1" value="ปฏิบัติบางครั้ง"></td>
+                                <td class="radio-cell"><input type="radio" name="behavior_1" value="ไม่เคยปฏิบัติ"></td>
+                            </tr>
+                            <tr>
+                                <td>2. ลดระยะเวลาออกทำกิจกรรมนอกที่พักอาศัย</td>
+                                <td class="radio-cell"><input type="radio" name="behavior_2" value="ปฏิบัติเป็นประจำ"></td>
+                                <td class="radio-cell"><input type="radio" name="behavior_2" value="ปฏิบัติบางครั้ง"></td>
+                                <td class="radio-cell"><input type="radio" name="behavior_2" value="ไม่เคยปฏิบัติ"></td>
+                            </tr>
+                            <tr>
+                                <td>3. งดออกกำลังกายกลางแจ้ง</td>
+                                <td class="radio-cell"><input type="radio" name="behavior_3" value="ปฏิบัติเป็นประจำ"></td>
+                                <td class="radio-cell"><input type="radio" name="behavior_3" value="ปฏิบัติบางครั้ง"></td>
+                                <td class="radio-cell"><input type="radio" name="behavior_3" value="ไม่เคยปฏิบัติ"></td>
+                            </tr>
+                            <tr>
+                                <td>4. ปิดประตู หน้าต่างของที่พักอาศัยให้มิดชิด</td>
+                                <td class="radio-cell"><input type="radio" name="behavior_4" value="ปฏิบัติเป็นประจำ"></td>
+                                <td class="radio-cell"><input type="radio" name="behavior_4" value="ปฏิบัติบางครั้ง"></td>
+                                <td class="radio-cell"><input type="radio" name="behavior_4" value="ไม่เคยปฏิบัติ"></td>
+                            </tr>
+                            <tr>
+                                <td>5. งดการจุดธูป จุดเทียน เทียนหอม ยาจุดกันยุง ในที่พักอาศัย</td>
+                                <td class="radio-cell"><input type="radio" name="behavior_5" value="ปฏิบัติเป็นประจำ"></td>
+                                <td class="radio-cell"><input type="radio" name="behavior_5" value="ปฏิบัติบางครั้ง"></td>
+                                <td class="radio-cell"><input type="radio" name="behavior_5" value="ไม่เคยปฏิบัติ"></td>
+                            </tr>
+                            <tr>
+                                <td>6. งดการเผาขยะ เผาป่า หรือเศษวัสดุทางการเกษตร (อ้อย/ตอซังข้าว/ข้าวโพด ฯลฯ)</td>
+                                <td class="radio-cell"><input type="radio" name="behavior_6" value="ปฏิบัติเป็นประจำ"></td>
+                                <td class="radio-cell"><input type="radio" name="behavior_6" value="ปฏิบัติบางครั้ง"></td>
+                                <td class="radio-cell"><input type="radio" name="behavior_6" value="ไม่เคยปฏิบัติ"></td>
+                            </tr>
+                            <tr>
+                                <td>7. สวมใส่หน้ากากผ้า/หน้ากากอนามัย ก่อนออกจากที่พักอาศัย</td>
+                                <td class="radio-cell"><input type="radio" name="behavior_7" value="ปฏิบัติเป็นประจำ"></td>
+                                <td class="radio-cell"><input type="radio" name="behavior_7" value="ปฏิบัติบางครั้ง"></td>
+                                <td class="radio-cell"><input type="radio" name="behavior_7" value="ไม่เคยปฏิบัติ"></td>
+                            </tr>
+                            <tr>
+                                <td>8. สวมใส่หน้ากาก N95 ก่อนออกจากที่พักอาศัย</td>
+                                <td class="radio-cell"><input type="radio" name="behavior_8" value="ปฏิบัติเป็นประจำ"></td>
+                                <td class="radio-cell"><input type="radio" name="behavior_8" value="ปฏิบัติบางครั้ง"></td>
+                                <td class="radio-cell"><input type="radio" name="behavior_8" value="ไม่เคยปฏิบัติ"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </fieldset>
+
+            <!-- =====================================================
+                 แบบรวบรวมข้อมูลสภาพแวดล้อมกรณีฝุ่นละอองขนาดไม่เกิน 2.5 ไมครอน (PM2.5)
+                 ===================================================== -->
+            <fieldset class="env-section">
+                <legend>แบบรวบรวมข้อมูลสภาพแวดล้อมกรณีฝุ่นละอองขนาดไม่เกิน 2.5 ไมครอน (PM2.5)</legend>
+
+                <!-- ข้อ 1 ที่ตั้งพื้นที่ -->
+                <div class="question-block">
+                    <div class="question-header-row">
+                        <span class="question-title">1. ที่ตั้งของที่พักอาศัย / พื้นที่สำรวจ</span>
+                        <button type="button" id="copyAddrBtn" class="btn btn-outline btn-sm no-print" onclick="copyCurrentAddressToEnv()">
+                            คัดลอกจากที่อยู่ปัจจุบัน (ส่วนที่ 1 ข้อ 5)
+                        </button>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm">
+                            <label class="field-label" for="env_moo">หมู่ที่</label>
+                            <input type="text" id="env_moo" name="env_moo" placeholder="หมู่ที่">
+                        </div>
+                        <div class="col">
+                            <label class="field-label" for="env_tambon">ตำบล</label>
+                            <input type="text" id="env_tambon" name="env_tambon" placeholder="ตำบล">
+                        </div>
+                        <div class="col">
+                            <label class="field-label" for="env_amphoe">อำเภอ</label>
+                            <input type="text" id="env_amphoe" name="env_amphoe" placeholder="อำเภอ">
+                        </div>
+                        <div class="col">
+                            <label class="field-label" for="env_province">จังหวัด</label>
+                            <input type="text" id="env_province" name="env_province" placeholder="จังหวัด">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 2 ลักษณะฝาบ้าน/ผนังห้อง -->
+                <div class="question-block">
+                    <span class="question-title">2. ลักษณะของฝาบ้านหรือผนังห้องของที่พักอาศัยของท่าน ส่วนใหญ่เป็นอย่างไร <span class="question-hint">(ตอบได้มากกว่า 1 ข้อ)</span></span>
+                    <div class="options-flex">
+                        <label class="option-item"><input type="checkbox" name="house_wall_type" value="ไม้"> 1) ไม้</label>
+                        <label class="option-item"><input type="checkbox" name="house_wall_type" value="ปูน"> 2) ปูน</label>
+                        <label class="option-item"><input type="checkbox" name="house_wall_type" value="ปูนและมีกระจกบานเกล็ด"> 3) ปูนและมีกระจกบานเกล็ด</label>
+                        <label class="option-item">
+                            <input type="checkbox" name="house_wall_type" value="อื่นๆ" id="wallOtherCheck"> 4) อื่นๆ ระบุ
+                            <input type="text" name="house_wall_other" id="house_wall_other" class="inline-input" placeholder="ระบุลักษณะฝาบ้าน" disabled>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ข้อ 3 การระบายอากาศ -->
+                <div class="question-block">
+                    <span class="question-title">3. การระบายอากาศของห้องพักอาศัยของท่าน (สำหรับทำกิจกรรมนันทนาการ/ดูโทรทัศน์ หรือ นอน) เป็นอย่างไร</span>
+                    <div class="options-flex">
+                        <label class="option-item"><input type="radio" name="room_ventilation" value="มีห้องแอร์/มีเครื่องปรับอากาศ"> 1) มีห้องแอร์/มีเครื่องปรับอากาศ</label>
+                        <label class="option-item"><input type="radio" name="room_ventilation" value="ห้องโล่งใช้อากาศจากภายนอกและใช้พัดลม"> 2) ห้องโล่งใช้อากาศจากภายนอกและใช้พัดลม</label>
+                        <label class="option-item">
+                            <input type="radio" name="room_ventilation" value="อื่น ๆ" id="ventOtherRadio"> 3) อื่น ๆ ระบุ
+                            <input type="text" name="room_ventilation_other" id="room_ventilation_other" class="inline-input" placeholder="ระบุลักษณะการระบายอากาศ" disabled>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ข้อ 4, 5, 6 ค่าฝุ่น PM2.5 -->
+                <div class="question-block">
+                    <div class="row">
+                        <div class="col">
+                            <label class="question-title" for="pm25_avg_24h">
+                                4. ค่าเฉลี่ย 24 ชม. ของฝุ่น PM2.5 (มคก./ลบ.ม.)
+                            </label>
+                            <div class="field-label">*ค่าเฉลี่ย เวลา 00.00 – 23.59 น.</div>
+                            <input type="number" step="0.1" min="0" id="pm25_avg_24h" name="pm25_avg_24h" placeholder="เช่น 75.5">
+                        </div>
+                        <div class="col">
+                            <label class="question-title" for="pm25_red_days">
+                                5. จำนวนวันค่าฝุ่นระดับสีแดงต่อเนื่องสะสม (วัน)
+                            </label>
+                            <div class="field-label">ระดับมีผลกระทบต่อสุขภาพ (สีแดง)</div>
+                            <input type="number" min="0" id="pm25_red_days" name="pm25_red_days" placeholder="จำนวนวัน">
+                        </div>
+                        <div class="col">
+                            <label class="question-title" for="pm25_orange_days">
+                                6. จำนวนวันค่าฝุ่นระดับสีส้มต่อเนื่องสะสม (วัน)
+                            </label>
+                            <div class="field-label">ระดับเริ่มมีผลกระทบต่อสุขภาพ (สีส้ม)</div>
+                            <input type="number" min="0" id="pm25_orange_days" name="pm25_orange_days" placeholder="จำนวนวัน">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 7 ห้องปลอดฝุ่น -->
+                <div class="question-block">
+                    <span class="question-title">7. ที่พักของท่านมีห้องปลอดฝุ่นหรือห้องสะอาด (clean room) สำหรับป้องกันฝุ่นเข้ามาในบ้านหรือไม่</span>
+                    <div class="options-flex">
+                        <label class="option-item"><input type="radio" name="has_clean_room" value="ไม่มี"> 1) ไม่มี</label>
+                        <label class="option-item"><input type="radio" name="has_clean_room" value="มี"> 2) มี</label>
+                    </div>
+                </div>
+
+                <!-- ข้อ 8 แหล่งกำเนิดฝุ่นละออง (รัศมี 5 กม.) -->
+                <div class="question-block">
+                    <span class="question-title">8. ในช่วง 7 วันที่ผ่านมา ในที่พักอาศัยของท่าน หรือ บริเวณใกล้เคียงที่พักอาศัยของท่าน หรือ บริเวณใกล้เคียงที่ทำงานของท่านมีแหล่งกำเนิดฝุ่นละอองหรือไม่ (รัศมี 5 กิโลเมตร)</span>
+                    <div class="options-flex">
+                        <label class="option-item"><input type="radio" name="has_dust_source" value="ไม่มี"> 1) ไม่มี (ข้ามไปส่วนถัดไป)</label>
+                        <label class="option-item"><input type="radio" name="has_dust_source" value="มี"> 2) มี โปรดระบุ (ตอบได้มากกว่า 1 ข้อ)</label>
+                    </div>
+
+                    <div id="dustSourcePanel" class="sub-panel hidden">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th class="text-left">ลักษณะแหล่งกำเนิด</th>
+                                        <th style="width: 220px;">ช่วงเวลา (00.00 – 23.59 น.)</th>
+                                        <th style="width: 170px;">ความถี่ (ครั้ง/สัปดาห์)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><label class="option-item"><input type="checkbox" name="env_source_1" value="หุงต้มด้วยถ่าน" data-source-row="1"> 1) หุงต้มด้วยถ่าน</label></td>
+                                        <td><input type="text" name="env_source_1_time" data-source-input="1" placeholder="เช่น 06.00-08.00" disabled></td>
+                                        <td><input type="number" min="0" name="env_source_1_freq" data-source-input="1" placeholder="ครั้ง/สัปดาห์" disabled></td>
+                                    </tr>
+                                    <tr>
+                                        <td><label class="option-item"><input type="checkbox" name="env_source_2" value="เผาใบไม้/ขยะ" data-source-row="2"> 2) เผาใบไม้/ขยะ</label></td>
+                                        <td><input type="text" name="env_source_2_time" data-source-input="2" placeholder="เช่น 16.00-18.00" disabled></td>
+                                        <td><input type="number" min="0" name="env_source_2_freq" data-source-input="2" placeholder="ครั้ง/สัปดาห์" disabled></td>
+                                    </tr>
+                                    <tr>
+                                        <td><label class="option-item"><input type="checkbox" name="env_source_3" value="เผาป่า" data-source-row="3"> 3) เผาป่า</label></td>
+                                        <td><input type="text" name="env_source_3_time" data-source-input="3" placeholder="ระบุช่วงเวลา" disabled></td>
+                                        <td><input type="number" min="0" name="env_source_3_freq" data-source-input="3" placeholder="ครั้ง/สัปดาห์" disabled></td>
+                                    </tr>
+                                    <tr>
+                                        <td><label class="option-item"><input type="checkbox" name="env_source_4" value="เผาถ่าน" data-source-row="4"> 4) เผาถ่าน</label></td>
+                                        <td><input type="text" name="env_source_4_time" data-source-input="4" placeholder="ระบุช่วงเวลา" disabled></td>
+                                        <td><input type="number" min="0" name="env_source_4_freq" data-source-input="4" placeholder="ครั้ง/สัปดาห์" disabled></td>
+                                    </tr>
+                                    <tr>
+                                        <td><label class="option-item"><input type="checkbox" name="env_source_5" value="ก่อสร้าง" data-source-row="5"> 5) ก่อสร้าง</label></td>
+                                        <td><input type="text" name="env_source_5_time" data-source-input="5" placeholder="เช่น 08.00-17.00" disabled></td>
+                                        <td><input type="number" min="0" name="env_source_5_freq" data-source-input="5" placeholder="ครั้ง/สัปดาห์" disabled></td>
+                                    </tr>
+                                    <tr>
+                                        <td><label class="option-item"><input type="checkbox" name="env_source_6" value="โรงงาน" data-source-row="6"> 6) โรงงาน</label></td>
+                                        <td><input type="text" name="env_source_6_time" data-source-input="6" placeholder="ระบุช่วงเวลา" disabled></td>
+                                        <td><input type="number" min="0" name="env_source_6_freq" data-source-input="6" placeholder="ครั้ง/สัปดาห์" disabled></td>
+                                    </tr>
+                                    <tr>
+                                        <td><label class="option-item"><input type="checkbox" name="env_source_7" value="เผาผลิตผลการเกษตรเช่น อ้อย ตอซังข้าว ข้าวโพด ฯลฯ" data-source-row="7"> 7) เผาผลิตผลการเกษตรเช่น อ้อย ตอซังข้าว ข้าวโพด ฯลฯ</label></td>
+                                        <td><input type="text" name="env_source_7_time" data-source-input="7" placeholder="ระบุช่วงเวลา" disabled></td>
+                                        <td><input type="number" min="0" name="env_source_7_freq" data-source-input="7" placeholder="ครั้ง/สัปดาห์" disabled></td>
+                                    </tr>
+                                    <tr>
+                                        <td><label class="option-item"><input type="checkbox" name="env_source_8" value="จุดธูป/ศาลเจ้า" data-source-row="8"> 8) จุดธูป/ศาลเจ้า</label></td>
+                                        <td><input type="text" name="env_source_8_time" data-source-input="8" placeholder="ระบุช่วงเวลา" disabled></td>
+                                        <td><input type="number" min="0" name="env_source_8_freq" data-source-input="8" placeholder="ครั้ง/สัปดาห์" disabled></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <label class="option-item">
+                                                <input type="checkbox" name="env_source_9" value="อื่น ๆ" data-source-row="9"> 9) อื่น ๆ ระบุ
+                                            </label>
+                                            <input type="text" name="env_source_9_other" data-source-input="9" placeholder="ระบุแหล่งกำเนิดอื่นๆ" style="margin-top: 6px;" disabled>
+                                        </td>
+                                        <td><input type="text" name="env_source_9_time" data-source-input="9" placeholder="ระบุช่วงเวลา" disabled></td>
+                                        <td><input type="number" min="0" name="env_source_9_freq" data-source-input="9" placeholder="ครั้ง/สัปดาห์" disabled></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- ปุ่มดำเนินการด้านล่างฟอร์ม -->
+            <div class="btn-container">
+                <button type="button" id="editCaseBtn" class="btn btn-warning" style="display: none;" onclick="enableEditFromReadOnly()">
+                    แก้ไขข้อมูลนี้
+                </button>
+                <button type="submit" id="submitBtn" class="btn btn-primary">บันทึกข้อมูลเข้าระบบ</button>
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">ล้างข้อมูลเพื่อบันทึกเคสใหม่</button>
+            </div>
+            <div id="loadingBar">กำลังบันทึกข้อมูลลง Google Sheets... กรุณารอสักครู่</div>
+        </form>
+    </div>
+
+    <script>
+        /* =========================================================
+           Configuration
+           ========================================================= */
+        const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzFRhTqITVa4cqLI8FLgorYcE5ubmJ8cv7An8Gph9f1cyJbiMLviolB9TPnVtpb9sWbSw/exec';
+        const CORRECT_PASSWORD = '0000';
+        const AUTH_SESSION_KEY = 'pm25_clinic_auth';
+        const HANDOFF_STORAGE_KEY = 'pm25_handoff_from_screening';
+
+        // รายชื่อกลุ่ม Checkbox ที่เลือกได้หลายค่า (จะรวมเป็นสตริงคั่นด้วย ", ")
+        const MULTI_CHECKBOX_GROUPS = [
+            'work_type',
+            'congenital_diseases',
+            'resp_symptoms',
+            'cardio_symptoms',
+            'eye_symptoms',
+            'skin_symptoms',
+            'house_wall_type'
+        ];
+
+        let tempSearchResults = [];
+        let currentLoadedCase = null;
+        let pendingDuplicateInfo = null;
+        let pendingPayload = null;
+        let pendingIdentityPayload = null;
+        let loadedIdentity = { rowId: '', fullname: '', hn: '' };
+        let isReadOnlyMode = false;
+
+        /* =========================================================
+           Toast Notification System (แทนการใช้ alert)
+           ========================================================= */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        /* =========================================================
+           Authentication Modal Logic
+           ========================================================= */
+        function verifyPassword() {
+            const passInput = document.getElementById('passInput');
+            const errorEl = document.getElementById('authError');
+
+            if (passInput.value === CORRECT_PASSWORD) {
+                sessionStorage.setItem(AUTH_SESSION_KEY, '1');
+                document.getElementById('authOverlay').classList.add('hidden');
+                errorEl.textContent = '';
+                showToast('เข้าสู่ระบบเรียบร้อยแล้ว', 'success');
+            } else {
+                errorEl.textContent = 'รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
+                passInput.value = '';
+                passInput.focus();
+            }
+        }
+
+        /* =========================================================
+           รับข้อมูลส่งต่อจากหน้าแบบคัดกรอง (Auto-Fill Handoff)
+           ========================================================= */
+        function applyHandoffFromScreening() {
+            const raw = sessionStorage.getItem(HANDOFF_STORAGE_KEY);
+            if (!raw) return;
+
+            try {
+                const handoff = JSON.parse(raw);
+                sessionStorage.removeItem(HANDOFF_STORAGE_KEY);
+
+                if (handoff.investigation_date) {
+                    document.getElementById('investigation_date').value = handoff.investigation_date;
+                }
+                if (handoff.hn) {
+                    document.getElementById('hn').value = handoff.hn;
+                }
+                if (handoff.fullname) {
+                    document.getElementById('fullname').value = handoff.fullname;
+                }
+                if (handoff.hospital_name) {
+                    document.getElementById('hospital_name').value = handoff.hospital_name;
+                }
+                if (handoff.pm25_avg_24h) {
+                    document.getElementById('pm25_avg_24h').value = handoff.pm25_avg_24h;
+                }
+
+                showToast('ดึงข้อมูลผู้ป่วยจากหน้าคัดกรองมาเติมให้อัตโนมัติแล้ว', 'info');
+            } catch (err) {
+                console.error('Handoff Parse Error:', err);
+            }
+        }
+
+        /* =========================================================
+           Conditional Form Logic (ซ่อน/แสดง และข้ามข้ออัตโนมัติ)
+           ========================================================= */
+        function updateConditionalUI() {
+            // 1) อาชีพหลัก: อื่นๆ
+            const occOtherChecked = document.getElementById('occOtherRadio').checked;
+            toggleInlineInput('occupation_other', occOtherChecked);
+
+            // 2) สถานที่อยู่/ทำงาน/เรียน: ที่อื่น
+            const workLocVal = getRadioValue('work_location_type');
+            togglePanel('workLocationPanel', workLocVal === 'ที่อื่น');
+
+            // 3) ลักษณะการทำงาน: ทำงานกลางแจ้ง และ อื่น ๆ
+            const outdoorChecked = document.getElementById('workOutdoorCheck').checked;
+            togglePanel('outdoorHoursPanel', outdoorChecked);
+            const workOtherChecked = document.getElementById('workOtherCheck').checked;
+            toggleInlineInput('work_type_other', workOtherChecked);
+
+            // 4) โรคประจำตัว
+            const hasDiseaseVal = getRadioValue('has_congenital_disease');
+            togglePanel('congenitalPanel', hasDiseaseVal === 'มี');
+            const diseaseOtherChecked = document.getElementById('diseaseOtherCheck').checked;
+            toggleInlineInput('congenital_disease_other', diseaseOtherChecked && hasDiseaseVal === 'มี');
+
+            // 5) อาการ 4 ระบบ ในส่วนที่ 2
+            const respVal = getRadioValue('has_resp_symptoms');
+            const cardioVal = getRadioValue('has_cardio_symptoms');
+            const eyeVal = getRadioValue('has_eye_symptoms');
+            const skinVal = getRadioValue('has_skin_symptoms');
+
+            togglePanel('respPanel', respVal === 'มี');
+            togglePanel('cardioPanel', cardioVal === 'มี');
+            togglePanel('eyePanel', eyeVal === 'มี');
+            togglePanel('skinPanel', skinVal === 'มี');
+
+            toggleInlineInput('resp_symptoms_other', document.getElementById('respOtherCheck').checked && respVal === 'มี');
+            toggleInlineInput('cardio_symptoms_other', document.getElementById('cardioOtherCheck').checked && cardioVal === 'มี');
+            toggleInlineInput('eye_symptoms_other', document.getElementById('eyeOtherCheck').checked && eyeVal === 'มี');
+            toggleInlineInput('skin_symptoms_other', document.getElementById('skinOtherCheck').checked && skinVal === 'มี');
+
+            // เงื่อนไขข้ามข้อ 2–4 หากตอบ "ไม่มี" ทั้ง 4 ระบบ
+            const allFourNone = (
+                respVal === 'ไม่มี' &&
+                cardioVal === 'ไม่มี' &&
+                eyeVal === 'ไม่มี' &&
+                skinVal === 'ไม่มี'
+            );
+
+            const skipNotice = document.getElementById('skipTreatmentNotice');
+            const treatmentWrapper = document.getElementById('treatmentQuestionsWrapper');
+
+            if (allFourNone) {
+                skipNotice.classList.add('visible');
+                treatmentWrapper.classList.add('disabled-section');
+                if (!isReadOnlyMode) {
+                    clearContainerInputs(treatmentWrapper);
+                }
+            } else {
+                skipNotice.classList.remove('visible');
+                treatmentWrapper.classList.remove('disabled-section');
+            }
+
+            // เงื่อนไขข้อ 2 -> 3 & 4 (การรักษา)
+            const treatHist = getRadioValue('treatment_history');
+            togglePanel('treatmentMethodPanel', !allFourNone && treatHist === 'รักษา');
+
+            const treatMethod = getRadioValue('treatment_method');
+            const hospitalWrapper = document.getElementById('hospitalDetailsWrapper');
+            const showHospital = !allFourNone && treatHist === 'รักษา' && treatMethod === 'เข้ารับการรักษา ณ สถานพยาบาล';
+
+            if (showHospital) {
+                hospitalWrapper.classList.remove('disabled-section');
+            } else {
+                hospitalWrapper.classList.add('disabled-section');
+                if (!isReadOnlyMode) {
+                    clearContainerInputs(hospitalWrapper);
+                }
+            }
+
+            // 6) สภาพแวดล้อม: ฝาบ้าน อื่นๆ / การระบายอากาศ อื่นๆ
+            toggleInlineInput('house_wall_other', document.getElementById('wallOtherCheck').checked);
+            toggleInlineInput('room_ventilation_other', document.getElementById('ventOtherRadio').checked);
+
+            // 7) สภาพแวดล้อม ข้อ 8: แหล่งกำเนิดฝุ่นละออง
+            const hasDustVal = getRadioValue('has_dust_source');
+            togglePanel('dustSourcePanel', hasDustVal === 'มี');
+
+            for (let i = 1; i <= 9; i++) {
+                const rowCheck = document.querySelector(`input[data-source-row="${i}"]`);
+                const rowInputs = document.querySelectorAll(`[data-source-input="${i}"]`);
+                const enabled = !isReadOnlyMode && hasDustVal === 'มี' && rowCheck && rowCheck.checked;
+                rowInputs.forEach(inp => {
+                    inp.disabled = !enabled;
+                    if (!enabled && !isReadOnlyMode) inp.value = '';
+                });
+            }
+        }
+
+        function getRadioValue(name) {
+            const checked = document.querySelector(`input[name="${name}"]:checked`);
+            return checked ? checked.value : '';
+        }
+
+        function togglePanel(panelId, shouldShow) {
+            const panel = document.getElementById(panelId);
+            if (!panel) return;
+            if (shouldShow) {
+                panel.classList.remove('hidden');
+            } else {
+                panel.classList.add('hidden');
+                if (!isReadOnlyMode) {
+                    clearContainerInputs(panel);
+                }
+            }
+        }
+
+        function toggleInlineInput(inputId, shouldEnable) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            input.disabled = isReadOnlyMode || !shouldEnable;
+            if (!shouldEnable && !isReadOnlyMode) {
+                input.value = '';
+            }
+        }
+
+        function clearContainerInputs(container) {
+            const inputs = container.querySelectorAll('input, select, textarea');
+            inputs.forEach(el => {
+                if (el.type === 'radio' || el.type === 'checkbox') {
+                    el.checked = false;
+                } else {
+                    el.value = '';
+                }
+            });
+        }
+
+        function copyCurrentAddressToEnv() {
+            if (isReadOnlyMode) return;
+            document.getElementById('env_moo').value = document.getElementById('addr_moo').value;
+            document.getElementById('env_tambon').value = document.getElementById('addr_tambon').value;
+            document.getElementById('env_amphoe').value = document.getElementById('addr_amphoe').value;
+            document.getElementById('env_province').value = document.getElementById('addr_province').value;
+            showToast('คัดลอกที่อยู่ปัจจุบันมายังส่วนสภาพแวดล้อมแล้ว', 'info');
+        }
+
+        /* =========================================================
+           Collect Form Data (รองรับ Checkbox หลายตัวเลือกครบทุกข้อ)
+           ========================================================= */
+        function collectFormData() {
+            const form = document.getElementById('pm25Form');
+            const data = { formType: 'investigation' };
+
+            // เก็บวันที่สอบสวน (อยู่นอกแท็ก form แต่ผูกผ่าน attribute form="pm25Form")
+            data.investigation_date = document.getElementById('investigation_date').value || '';
+            data.rowId = document.getElementById('rowId').value || '';
+
+            const elements = form.querySelectorAll('input, select, textarea');
+            elements.forEach(el => {
+                if (!el.name || el.name === 'rowId') return;
+
+                if (el.type === 'radio') {
+                    if (el.checked) {
+                        data[el.name] = el.value;
+                    } else if (!(el.name in data)) {
+                        data[el.name] = '';
+                    }
+                } else if (el.type === 'checkbox') {
+                    if (MULTI_CHECKBOX_GROUPS.includes(el.name)) {
+                        if (!Array.isArray(data[el.name])) {
+                            data[el.name] = [];
+                        }
+                        if (el.checked) {
+                            data[el.name].push(el.value);
+                        }
+                    } else {
+                        // Checkbox เดี่ยว (เช่น แหล่งกำเนิดฝุ่น env_source_1 .. 9)
+                        data[el.name] = el.checked ? el.value : '';
+                    }
+                } else {
+                    data[el.name] = el.value ? el.value.trim() : '';
+                }
+            });
+
+            MULTI_CHECKBOX_GROUPS.forEach(groupName => {
+                if (Array.isArray(data[groupName])) {
+                    data[groupName] = data[groupName].join(', ');
+                }
+            });
+
+            return data;
+        }
+
+        /* =========================================================
+           Submit Data to Google Apps Script
+           ========================================================= */
+        function normalizeNameCompare(val) {
+            return String(val || '').trim().replace(/\s+/g, ' ').toLowerCase();
+        }
+
+        function normalizeHnCompare(val) {
+            return String(val || '').trim().toLowerCase();
+        }
+
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            if (isReadOnlyMode) {
+                showToast('ขณะนี้อยู่ในโหมดอ่านอย่างเดียว กรุณากดปุ่ม "แก้ไขข้อมูลนี้" ก่อน', 'warning');
+                return;
+            }
+
+            const payload = collectFormData();
+
+            // หากกำลังผูกแถวเดิมอยู่ แต่มีการเปลี่ยน "ชื่อ" หรือ "HN" ให้เด้งหน้าต่างยืนยัน
+            if (payload.rowId && loadedIdentity.rowId === String(payload.rowId)) {
+                const nameChanged = normalizeNameCompare(payload.fullname) !== normalizeNameCompare(loadedIdentity.fullname);
+                const hnChanged = normalizeHnCompare(payload.hn) !== normalizeHnCompare(loadedIdentity.hn);
+
+                if (nameChanged || hnChanged) {
+                    pendingIdentityPayload = payload;
+                    openIdentityChangeModal(payload, nameChanged, hnChanged);
+                    return;
+                }
+            }
+
+            await submitPayload(payload);
+        }
+
+        async function submitPayload(payload) {
+            const submitBtn = document.getElementById('submitBtn');
+            const loadingBar = document.getElementById('loadingBar');
+            submitBtn.disabled = true;
+            loadingBar.style.display = 'block';
+
+            try {
+                const response = await fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                // กรณีตรวจพบข้อมูลซ้ำ (HN หรือ ชื่อ-สกุล ตรงกันในวันที่สอบสวนเดียวกัน)
+                if (result && result.result === 'duplicate') {
+                    pendingDuplicateInfo = result;
+                    pendingPayload = payload;
+                    openDuplicateModal(result);
+                    return;
+                }
+
+                if (result && result.result === 'success') {
+                    const savedRow = result.row || payload.rowId;
+                    const isUpdated = result.mode === 'updated';
+
+                    // ผูก rowId และจำชื่อ-HN ล่าสุดไว้ในหน้าฟอร์มทันที เพื่อรองรับการแก้ไขและกดบันทึกซ้ำหน้าเดิม
+                    if (savedRow) {
+                        enterEditModeState(savedRow, payload.fullname, payload.hn);
+                    }
+
+                    const modeText = isUpdated
+                        ? `อัปเดตข้อมูลแถวที่ ${savedRow} เรียบร้อยแล้ว`
+                        : `บันทึกเคสใหม่เรียบร้อยแล้ว (แถวที่ ${savedRow || '-'})`;
+                    showToast(modeText, 'success');
+                    openPostSaveModal(isUpdated, savedRow, payload);
+                } else {
+                    showToast('เกิดข้อผิดพลาดในการบันทึก: ' + (result.message || result.error || 'ไม่ทราบสาเหตุ'), 'error');
+                }
+            } catch (err) {
+                console.error('Submit Error:', err);
+                showToast('ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ Google Apps Script ได้', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                loadingBar.style.display = 'none';
+            }
+        }
+
+        /* =========================================================
+           โหมดแก้ไข / โหมดอ่านอย่างเดียว และหน้าต่างยืนยันต่าง ๆ
+           ========================================================= */
+        function setReadOnlyVisual(readOnly) {
+            const form = document.getElementById('pm25Form');
+            const dateHeaderBox = document.getElementById('dateHeaderBox');
+            const copyAddrBtn = document.getElementById('copyAddrBtn');
+
+            if (readOnly) {
+                form.classList.add('readonly-mode');
+                dateHeaderBox.classList.add('readonly-box');
+                if (copyAddrBtn) copyAddrBtn.disabled = true;
+            } else {
+                form.classList.remove('readonly-mode');
+                dateHeaderBox.classList.remove('readonly-box');
+                if (copyAddrBtn) copyAddrBtn.disabled = false;
+            }
+        }
+
+        function enterEditModeState(rowId, fullname, hn) {
+            isReadOnlyMode = false;
+            setReadOnlyVisual(false);
+
+            document.getElementById('rowId').value = rowId;
+            loadedIdentity = {
+                rowId: String(rowId || ''),
+                fullname: String(fullname || '').trim(),
+                hn: String(hn || '').trim()
+            };
+
+            document.getElementById('bannerEditBtn').style.display = 'none';
+            document.getElementById('editCaseBtn').style.display = 'none';
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.style.display = 'inline-flex';
+            submitBtn.textContent = `บันทึกการแก้ไขข้อมูล (ทับแถวที่ ${rowId})`;
+
+            const banner = document.getElementById('modeBanner');
+            const bannerText = document.getElementById('modeBannerText');
+            banner.className = 'mode-banner edit-mode';
+            bannerText.textContent = `โหมดแก้ไข: แถวที่ ${rowId} (${fullname || '-'}${hn ? ' | HN: ' + hn : ''}) — เมื่อกดบันทึกจะอัปเดตทับแถวเดิมอัตโนมัติ`;
+        }
+
+        function enableEditFromReadOnly() {
+            if (!currentLoadedCase) {
+                showToast('ไม่พบข้อมูลเคสที่จะแก้ไข', 'warning');
+                return;
+            }
+
+            isReadOnlyMode = false;
+            setReadOnlyVisual(false);
+
+            // ปลดล็อคอินพุตทั้งหมด แล้วจัดเงื่อนไขซ่อน/ปิดเฉพาะฟิลด์ที่ไม่ได้เลือก
+            const allInputs = document.querySelectorAll('#pm25Form input, #pm25Form select, #pm25Form textarea, #investigation_date');
+            allInputs.forEach(el => {
+                el.disabled = false;
+            });
+            updateConditionalUI();
+
+            const rowId = currentLoadedCase.rowId || '';
+            enterEditModeState(rowId, currentLoadedCase.fullname, currentLoadedCase.hn);
+            showToast('ปลดล็อคเข้าสู่โหมดแก้ไขเรียบร้อยแล้ว', 'info');
+        }
+
+        function openIdentityChangeModal(payload, nameChanged, hnChanged) {
+            const descEl = document.getElementById('identityChangeDesc');
+            const compareEl = document.getElementById('identityCompareBox');
+            const btnConfirm = document.getElementById('btnConfirmOverwriteIdentity');
+
+            let changeReason = '';
+            if (nameChanged && hnChanged) {
+                changeReason = 'ตรวจพบการเปลี่ยนแปลงทั้ง "ชื่อ-สกุล" และ "รหัส HN" จากข้อมูลเดิมที่กำลังแก้ไขอยู่';
+            } else if (nameChanged) {
+                changeReason = 'ตรวจพบการเปลี่ยน "ชื่อ-สกุล" (แต่ยังคงใช้รหัส HN เดิม)';
+            } else {
+                changeReason = 'ตรวจพบการเปลี่ยน "รหัส HN" (แต่ยังคงใช้ชื่อ-สกุลเดิม)';
+            }
+
+            descEl.textContent = `${changeReason} — กรุณายืนยันว่าต้องการแก้ข้อมูลคนเดิม หรือเพิ่มเป็นเคสใหม่`;
+            compareEl.innerHTML = `
+                <div class="compare-row">
+                    <span class="compare-badge-old">เดิม (แถวที่ ${escapeHtml(loadedIdentity.rowId)})</span>
+                    <strong>${escapeHtml(loadedIdentity.fullname || '-')}</strong> | HN: <strong>${escapeHtml(loadedIdentity.hn || 'ไม่ได้ระบุ')}</strong>
+                </div>
+                <div class="compare-row">
+                    <span class="compare-badge-new">ที่แก้ไขใหม่</span>
+                    <strong>${escapeHtml(payload.fullname || '-')}</strong> | HN: <strong>${escapeHtml(payload.hn || 'ไม่ได้ระบุ')}</strong>
+                </div>
+            `;
+            btnConfirm.textContent = `ยืนยันแก้ไขข้อมูลผู้ป่วยคนเดิม (ทับแถวที่ ${loadedIdentity.rowId})`;
+            document.getElementById('identityChangeModal').classList.remove('hidden');
+        }
+
+        function closeIdentityChangeModal() {
+            document.getElementById('identityChangeModal').classList.add('hidden');
+            pendingIdentityPayload = null;
+        }
+
+        async function resolveIdentityChange(action) {
+            if (!pendingIdentityPayload) {
+                closeIdentityChangeModal();
+                return;
+            }
+
+            const payloadToSend = { ...pendingIdentityPayload };
+            closeIdentityChangeModal();
+
+            if (action === 'overwrite') {
+                await submitPayload(payloadToSend);
+            } else if (action === 'create') {
+                payloadToSend.rowId = '';
+                await submitPayload(payloadToSend);
+            }
+        }
+
+        function openPostSaveModal(isUpdated, savedRow, payload) {
+            const titleEl = document.getElementById('postSaveTitle');
+            const descEl = document.getElementById('postSaveDesc');
+            const hnText = payload.hn ? ` (HN: ${payload.hn})` : '';
+
+            titleEl.textContent = isUpdated ? 'อัปเดตข้อมูลสำเร็จ' : 'บันทึกข้อมูลเคสใหม่สำเร็จ';
+            descEl.textContent =
+                `ผู้ป่วย: ${payload.fullname || '-'}${hnText} บันทึกลงแถวที่ ${savedRow || '-'} เรียบร้อยแล้ว — ` +
+                `หากเลือก "อยู่หน้าเดิมเพื่อตรวจสอบ / แก้ไขต่อ" แล้วกดบันทึกอีกครั้ง ระบบจะอัปเดตทับแถวที่ ${savedRow || '-'} ให้โดยไม่สร้างแถวซ้ำ`;
+
+            document.getElementById('postSaveModal').classList.remove('hidden');
+        }
+
+        function closePostSaveModal() {
+            document.getElementById('postSaveModal').classList.add('hidden');
+        }
+
+        function startNewCaseFromModal() {
+            closePostSaveModal();
+            resetForm();
+        }
+
+        function printFromPostSaveModal() {
+            closePostSaveModal();
+            window.print();
+        }
+
+        function openDuplicateModal(dupInfo) {
+            const descEl = document.getElementById('duplicateDesc');
+            const compareEl = document.getElementById('duplicateCompareBox');
+            const btnOverwrite = document.getElementById('btnOverwriteDup');
+
+            let reasonText = 'พบข้อมูลซ้ำในวันที่สอบสวนเดียวกัน';
+            if (dupInfo.matchReason === 'both') {
+                reasonText = `พบทั้ง "ชื่อ-สกุล" และ "รหัส HN" ตรงกันในวันที่ ${dupInfo.existingDate || '-'}`;
+            } else if (dupInfo.matchReason === 'hn') {
+                reasonText = `พบ "รหัส HN เดียวกัน" ในวันที่ ${dupInfo.existingDate || '-'} (แต่ชื่อ-สกุลต่างจากเดิม)`;
+            } else if (dupInfo.matchReason === 'fullname') {
+                reasonText = `พบ "ชื่อ-สกุลเดียวกัน" ในวันที่ ${dupInfo.existingDate || '-'} (แต่รหัส HN ต่างจากเดิมหรือเดิมไม่ได้ระบุ)`;
+            }
+
+            descEl.textContent = `${reasonText} คุณต้องการดำเนินการอย่างไร?`;
+            compareEl.innerHTML = `
+                <div class="compare-row">
+                    <span class="compare-badge-old">ข้อมูลเดิม (แถวที่ ${escapeHtml(dupInfo.existingRow)})</span>
+                    <strong>${escapeHtml(dupInfo.existingName || '-')}</strong> | HN: <strong>${escapeHtml(dupInfo.existingHn || 'ไม่ได้ระบุ')}</strong>
+                </div>
+                <div class="compare-row">
+                    <span class="compare-badge-new">ที่กำลังบันทึก</span>
+                    <strong>${escapeHtml(pendingPayload ? pendingPayload.fullname : '-')}</strong> | HN: <strong>${escapeHtml(pendingPayload && pendingPayload.hn ? pendingPayload.hn : 'ไม่ได้ระบุ')}</strong>
+                </div>
+            `;
+            btnOverwrite.textContent = `บันทึกทับข้อมูลเดิม (แถวที่ ${dupInfo.existingRow})`;
+
+            document.getElementById('duplicateModal').classList.remove('hidden');
+        }
+
+        function closeDuplicateModal() {
+            document.getElementById('duplicateModal').classList.add('hidden');
+            pendingDuplicateInfo = null;
+            pendingPayload = null;
+        }
+
+        async function resolveDuplicate(action) {
+            if (!pendingPayload || !pendingDuplicateInfo) {
+                closeDuplicateModal();
+                return;
+            }
+
+            const payloadToSend = { ...pendingPayload };
+            const existingRow = pendingDuplicateInfo.existingRow;
+            closeDuplicateModal();
+
+            if (action === 'overwrite') {
+                payloadToSend.rowId = String(existingRow);
+                payloadToSend.forceSave = true;
+            } else if (action === 'create') {
+                payloadToSend.rowId = '';
+                payloadToSend.forceSave = true;
+            }
+
+            await submitPayload(payloadToSend);
+        }
+
+        /* =========================================================
+           Search & Load Existing Cases (เปิดดูแบบสีเทา Read-Only ทันที)
+           ========================================================= */
+        async function searchCase() {
+            const keyword = document.getElementById('searchKeyword').value.trim();
+            const resultDiv = document.getElementById('searchResultList');
+
+            if (!keyword) {
+                showToast('กรุณาพิมพ์ชื่อ-สกุล หรือรหัส HN ที่ต้องการค้นหา', 'warning');
+                return;
+            }
+
+            resultDiv.innerHTML = '<span style="color:#0369a1; font-weight:600;">กำลังค้นหาข้อมูลในระบบ...</span>';
+
+            try {
+                const res = await fetch(`${WEB_APP_URL}?action=search&keyword=${encodeURIComponent(keyword)}`);
+                const data = await res.json();
+
+                if (!Array.isArray(data) || data.length === 0) {
+                    resultDiv.innerHTML = '<span style="color:#64748b;">ไม่พบข้อมูลผู้ป่วยที่ตรงกับคำค้นหา</span>';
+                    return;
+                }
+
+                tempSearchResults = data;
+                resultDiv.innerHTML = '';
+
+                const heading = document.createElement('div');
+                heading.style.marginBottom = '4px';
+                heading.style.fontWeight = '600';
+                heading.style.color = '#075985';
+                heading.textContent = `พบ ${data.length} รายการ (คลิกที่ชื่อเพื่อเปิดดูข้อมูล):`;
+                resultDiv.appendChild(heading);
+
+                data.forEach((item, index) => {
+                    const displayDate = item.investigation_date || item.interview_date || 'ไม่ระบุวันที่';
+                    const hnText = item.hn ? ` | HN: ${item.hn}` : '';
+
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'search-result-chip';
+                    chip.textContent = `${item.fullname || 'ไม่ระบุชื่อ'}${hnText} (${displayDate})`;
+
+                    chip.addEventListener('click', () => {
+                        resultDiv.querySelectorAll('.search-result-chip').forEach(btn => btn.classList.remove('active'));
+                        chip.classList.add('active');
+                        loadExistingCaseReadOnly(tempSearchResults[index]);
+                    });
+
+                    resultDiv.appendChild(chip);
+                });
+            } catch (err) {
+                console.error('Search Error:', err);
+                resultDiv.innerHTML = '<span style="color:#dc2626;">เกิดข้อผิดพลาดในการเชื่อมต่อเพื่อค้นหาข้อมูล</span>';
+            }
+        }
+
+        function loadExistingCaseReadOnly(item) {
+            if (!item) return;
+
+            currentLoadedCase = item;
+            loadedIdentity = {
+                rowId: String(item.rowId || ''),
+                fullname: String(item.fullname || '').trim(),
+                hn: String(item.hn || '').trim()
+            };
+
+            // 1. ปลดล็อคชั่วคราวเพื่อรีเซ็ตและเติมข้อมูลเดิมลงฟอร์มให้ครบทุกช่อง
+            isReadOnlyMode = true;
+            const form = document.getElementById('pm25Form');
+            const allInputs = document.querySelectorAll('#pm25Form input, #pm25Form select, #pm25Form textarea, #investigation_date');
+            allInputs.forEach(el => { el.disabled = false; });
+            form.reset();
+
+            // 2. เติมวันที่สอบสวน
+            const dateVal = item.investigation_date || item.interview_date || '';
+            document.getElementById('investigation_date').value = dateVal ? String(dateVal).substring(0, 10) : '';
+
+            // เก็บ rowId ไว้ใน hidden input เผื่อกดปุ่ม "แก้ไขข้อมูลนี้"
+            document.getElementById('rowId').value = item.rowId || '';
+
+            // 3. เติมค่าทุกฟิลด์ลงในฟอร์ม
+            Object.keys(item).forEach(key => {
+                if (key === 'rowId' || key === 'timestamp' || key === 'investigation_date') return;
+                const val = item[key];
+                if (val === undefined || val === null || val === '') return;
+
+                if (MULTI_CHECKBOX_GROUPS.includes(key)) {
+                    const selectedValues = String(val).split(',').map(v => v.trim());
+                    const checkboxes = document.querySelectorAll(`input[type="checkbox"][name="${key}"]`);
+                    checkboxes.forEach(cb => {
+                        if (selectedValues.includes(cb.value)) {
+                            cb.checked = true;
+                        }
+                    });
+                } else {
+                    const elements = document.querySelectorAll(`[name="${key}"]`);
+                    if (elements.length === 0) return;
+
+                    if (elements[0].type === 'radio') {
+                        elements.forEach(r => {
+                            if (r.value === String(val)) r.checked = true;
+                        });
+                    } else if (elements[0].type === 'checkbox') {
+                        const strVal = String(val).trim();
+                        elements[0].checked = (strVal !== '' && strVal !== 'false' && strVal !== '0');
+                    } else {
+                        elements[0].value = val;
+                    }
+                }
+            });
+
+            // 4. เปิด/ซ่อน Sub-panel ตามข้อมูลจริงของเคส (ไม่ล้างค่าเพราะ isReadOnlyMode = true)
+            updateConditionalUI();
+
+            // 5. ล็อคทุกช่องให้เป็นโหมดสีเทา Read-Only และแสดงปุ่ม "แก้ไขข้อมูลนี้"
+            setReadOnlyVisual(true);
+            allInputs.forEach(el => { el.disabled = true; });
+
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('bannerEditBtn').style.display = 'inline-flex';
+            document.getElementById('editCaseBtn').style.display = 'inline-flex';
+
+            const banner = document.getElementById('modeBanner');
+            const bannerText = document.getElementById('modeBannerText');
+            const hnLabel = item.hn ? ` | HN: ${item.hn}` : '';
+            banner.className = 'mode-banner view-mode';
+            bannerText.textContent = `โหมดอ่านอย่างเดียว (สีเทา): ${item.fullname || '-'}${hnLabel} (แถวที่ ${item.rowId || '-'}) — กดปุ่ม "แก้ไขข้อมูลนี้" หากต้องการแก้ไข`;
+
+            banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast(`เปิดข้อมูลของ ${item.fullname || '-'} ในโหมดอ่านอย่างเดียว`, 'info');
+        }
+
+        function resetForm() {
+            isReadOnlyMode = false;
+            currentLoadedCase = null;
+            pendingDuplicateInfo = null;
+            pendingPayload = null;
+            pendingIdentityPayload = null;
+            loadedIdentity = { rowId: '', fullname: '', hn: '' };
+
+            closePostSaveModal();
+            closeDuplicateModal();
+            closeIdentityChangeModal();
+
+            setReadOnlyVisual(false);
+            document.getElementById('pm25Form').reset();
+            document.getElementById('rowId').value = '';
+            document.getElementById('searchResultList').innerHTML = '';
+            document.getElementById('searchKeyword').value = '';
+            document.getElementById('modeBanner').className = 'mode-banner';
+            document.getElementById('bannerEditBtn').style.display = 'none';
+            document.getElementById('editCaseBtn').style.display = 'none';
+
+            const allInputs = document.querySelectorAll('#pm25Form input, #pm25Form select, #pm25Form textarea, #investigation_date');
+            allInputs.forEach(el => { el.disabled = false; });
+
+            setTodayDate();
+            updateConditionalUI();
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.style.display = 'inline-flex';
+            submitBtn.textContent = 'บันทึกข้อมูลเข้าระบบ';
+            showToast('ล้างหน้าจอเรียบร้อย พร้อมบันทึกเคสใหม่', 'success');
+        }
+
+        function setTodayDate() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            document.getElementById('investigation_date').value = `${yyyy}-${mm}-${dd}`;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        /* =========================================================
+           Initialization & Event Listeners
+           ========================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            setTodayDate();
+            applyHandoffFromScreening();
+            updateConditionalUI();
+
+            // ตรวจสอบว่าเคยยืนยันรหัสผ่านแล้วในรอบการทำงานนี้หรือไม่
+            if (sessionStorage.getItem(AUTH_SESSION_KEY) === '1') {
+                document.getElementById('authOverlay').classList.add('hidden');
+            } else {
+                const passInput = document.getElementById('passInput');
+                if (passInput) {
+                    passInput.focus();
+                    passInput.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') verifyPassword();
+                    });
+                }
+            }
+
+            const form = document.getElementById('pm25Form');
+            form.addEventListener('change', updateConditionalUI);
+            form.addEventListener('submit', handleFormSubmit);
+
+            // คลิกเซลล์ตารางแล้วติ๊ก radio ให้อัตโนมัติ (ส่วนที่ 3)
+            document.querySelectorAll('td.radio-cell').forEach(cell => {
+                cell.addEventListener('click', (e) => {
+                    if (isReadOnlyMode) return;
+                    const radio = cell.querySelector('input[type="radio"]');
+                    if (radio && e.target !== radio) {
+                        radio.checked = true;
+                        radio.dispatchEvent(new Event('change', { bubbles: true }));
+                    }
+                });
+            });
+
+            const searchInput = document.getElementById('searchKeyword');
+            if (searchInput) {
+                searchInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        searchCase();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
