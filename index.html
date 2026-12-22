@@ -18,6 +18,9 @@
             --teal: #0f766e;
             --teal-dark: #115e59;
             --teal-light: #ccfbf1;
+            --indigo: #4338ca;
+            --indigo-dark: #3730a3;
+            --indigo-light: #e0e7ff;
             --bg-body: #f1f5f9;
             --bg-card: #ffffff;
             --text-main: #0f172a;
@@ -93,11 +96,11 @@
            ========================================================= */
         .selector-card {
             width: 100%;
-            max-width: 780px;
+            max-width: 1040px;
             background: var(--bg-card);
             border-radius: var(--radius-lg);
             box-shadow: var(--shadow-lg);
-            padding: 36px 34px 34px;
+            padding: 36px 32px 34px;
             border-top: 6px solid var(--primary);
             text-align: center;
         }
@@ -130,8 +133,8 @@
 
         .choice-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
             text-align: left;
         }
 
@@ -164,6 +167,13 @@
             box-shadow: 0 12px 24px rgba(3, 105, 161, 0.14);
         }
 
+        .choice-box.report:hover {
+            border-color: var(--indigo);
+            background: #eef2ff;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(67, 56, 202, 0.14);
+        }
+
         .choice-icon {
             width: 52px;
             height: 52px;
@@ -184,6 +194,11 @@
             color: var(--primary);
         }
 
+        .choice-box.report .choice-icon {
+            background: var(--indigo-light);
+            color: var(--indigo);
+        }
+
         .choice-tag {
             font-size: 12px;
             font-weight: 700;
@@ -193,6 +208,7 @@
 
         .choice-box.screening .choice-tag { color: var(--teal); }
         .choice-box.investigation .choice-tag { color: var(--primary); }
+        .choice-box.report .choice-tag { color: var(--indigo); }
 
         .choice-title {
             margin: 0 0 8px;
@@ -238,10 +254,38 @@
             background: var(--primary-dark);
         }
 
+        .choice-box.report .choice-cta {
+            background: var(--indigo);
+        }
+
+        .choice-box.report:hover .choice-cta {
+            background: var(--indigo-dark);
+        }
+
+        .quick-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 0 0 14px;
+        }
+
+        .quick-pill {
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--indigo-light);
+            color: var(--indigo-dark);
+        }
+
         .footer-note {
             margin-top: 22px;
             font-size: 13px;
             color: var(--text-muted);
+        }
+
+        @media (max-width: 920px) {
+            .choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
 
         @media (max-width: 680px) {
@@ -267,9 +311,9 @@
 
     <!-- หน้าต่างหลักสำหรับเลือกว่าจะเปิดแบบคัดกรอง หรือแบบสอบสวนโรค -->
     <main class="selector-card">
-        <div class="badge-clinic">ระบบงานคลินิกมลพิษ (PM2.5)</div>
+        <div class="badge-clinic">ระบบงานคลินิกมลพิษ (PM2.5) และโรคจากการประกอบอาชีพ/สิ่งแวดล้อม</div>
         <h1>กรุณาเลือกแบบฟอร์มที่ต้องการเปิดใช้งาน</h1>
-        <p class="selector-subtitle">ข้อมูลทั้ง 2 แบบฟอร์มเชื่อมต่อและบันทึกลง Google Sheets อัตโนมัติ (แยกแท็บชีตในไฟล์เดียวกัน)</p>
+        <p class="selector-subtitle">ข้อมูลทุกแบบฟอร์มเชื่อมต่อและบันทึกลง Google Sheets อัตโนมัติ (แยกแท็บชีตในไฟล์เดียวกัน)</p>
 
         <div class="choice-grid">
             <!-- ตัวเลือกที่ 1: แบบคัดกรองผู้ป่วย -->
@@ -322,10 +366,41 @@
                     </svg>
                 </span>
             </a>
+
+            <!-- ตัวเลือกที่ 3: แบบการแจ้ง การรับแจ้ง และการรายงานโรค -->
+            <a href="report_form.html" class="choice-box report">
+                <div>
+                    <div class="choice-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                            <path d="M9 14l2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <div class="choice-tag">ประกาศกรมควบคุมโรค (มาตรา ๓๐–๓๑)</div>
+                    <h2 class="choice-title">แบบแจ้งและรายงานโรค</h2>
+                    <div class="quick-pills">
+                        <span class="quick-pill">บจ 30/1</span>
+                        <span class="quick-pill">บจ 30/2</span>
+                        <span class="quick-pill">บจ 30/3</span>
+                        <span class="quick-pill">บร 31/1</span>
+                    </div>
+                    <p class="choice-desc">
+                        แบบการรับแจ้งจากนายจ้าง แบบแจ้งของสถานพยาบาล (โรคจากการประกอบอาชีพ/โรคจากสิ่งแวดล้อม) และแบบรายงานต่อกรมควบคุมโรค
+                    </p>
+                </div>
+                <span class="choice-cta">
+                    เปิดแบบแจ้งและรายงานโรค
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </span>
+            </a>
         </div>
 
         <div class="footer-note">
-            หมายเหตุ: ระบบจะให้ยืนยันรหัสผ่านเมื่อกดเข้าไปกรอกแบบฟอร์ม (ใส่รหัสผ่านครั้งเดียว สามารถสลับใช้งานได้ทั้ง 2 แบบฟอร์มตลอดรอบการทำงาน)
+            หมายเหตุ: ระบบจะให้ยืนยันรหัสผ่านเมื่อกดเข้าไปกรอกแบบฟอร์ม (ใส่รหัสผ่านครั้งเดียว สามารถสลับใช้งานได้ทุกแบบฟอร์มตลอดรอบการทำงาน)
         </div>
     </main>
 </body>
